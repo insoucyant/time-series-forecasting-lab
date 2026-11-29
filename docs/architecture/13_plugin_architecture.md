@@ -17,3 +17,34 @@ The initial implementation should use explicit Python factories and the existing
 | Tracking (12) | Provenance and persisted evidence |
 | Testing (14) | Contract and integration verification |
 
+Plugins must not bypass temporal splitting, silently alter metrics, or own the experiment lifecycle. Reuse existing packages; introduce new directories only when justified by implementation. 
+
+# 03. Extension categories
+
+| Category | Examples | Priority |
+|---|---|---|
+| Forecasting models | Mean, ETS, ARIMA, gradient boosting, neural and pretrained models | First |
+| Dataset adapters |Public benchmrk loaders and synthetic generators | Early |
+| Feature transforms | Lag, calendar and rolling features | Early |
+| Evaluation extensions | MASE, pinball loss, calibration | Early |
+| Tracking backends | Local files, optional MLFlow adapter | Later |
+| Serving adapters | Batch and API inference | Later |
+
+Each extension category needs its own narrow contract. Do not force every extension into a model-shaped interface. 
+
+# 04. Architecture
+
+```mermaid
+flowchart TD
+A[Validated experiment configuration] --> B[Model registry]
+B --> C[Explicit factory or trusted plugin]
+C --> D[BaseForecaster adapter]
+D --> E[Backtesting runner]
+E --> F[Forecast records]
+F --> G[Evaluation engine]
+G --> H[Experiment Tracking]
+B --> I[Capability metadata]
+I --> E
+```
+
+The registry resolves an implementation; the runner receives a factory that produces a fresh instance for each fold. Model-specific libraries remain behind adapters. . No plugin may retain fitted state across independent folds unless an explicitly designed and separately evaluated online protocol permits it.
