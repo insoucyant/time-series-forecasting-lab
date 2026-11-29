@@ -92,3 +92,13 @@ A future entry-point group could be `ts_forecasting_lab.models`; this is a propo
 Plugins execute Python code with process privileges; registration is not a security sandbox. Only trusted implementation should run in-process. External untrusted code requires a separately designed isolated boundary. Never load arbitrary pickle/checkpoint files from untrusted sources. 
 
 # 08. Execution and Failure Semantics
+
+1. Resolve and validate experiment configuration.
+2. Resolve model descriptor and check dataset/protocol compatibility.
+3. Construct independent model per fold.
+4. Fit only on permitted training observations; predict requested horizon.
+5. Validate result shape, timestamps and identity through shared contracts.
+6. Record failures explicitly; do not silently discard failed folds.
+7. Evaluate and persist through existing engines. 
+
+Model errors should include Model ID, fold ID and actionable context without leaking secrets. Optional retry policies must not alter the scientific protocol. Resource limits and device selection belong to orchestration/deployment, not evaluation.
