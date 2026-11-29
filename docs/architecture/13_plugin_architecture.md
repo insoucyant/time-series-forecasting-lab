@@ -48,3 +48,26 @@ I --> E
 ```
 
 The registry resolves an implementation; the runner receives a factory that produces a fresh instance for each fold. Model-specific libraries remain behind adapters. . No plugin may retain fitted state across independent folds unless an explicitly designed and separately evaluated online protocol permits it.
+
+# 05. Model Plugin Contract
+
+Reuse `BaseForecaster` and `ForecastResult` as the authoratative current interfaces. Inspect their signatures before implementing adapters. The following descriptor is illustrative, not a mandatory new runtime schema:
+
+```yaml
+model_id: seasonal_naive
+plugin_api_version: 1
+family: statistical
+implementation_version: "1"
+capabilities:
+point_forecast: true
+quantile_forecast: false
+multi_series: false
+future_covariates: false
+gpu_required: false
+```
+
+The registry must reject duplicate identifiers, unsupported API versions, unknown parameters and incompatible requests. Model factories must return independent instances. Parameter validation should use the existing configuration system rather than ad hoc string parsing. 
+
+# 06. Model Family Indegration 
+
+
