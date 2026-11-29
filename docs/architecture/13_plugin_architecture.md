@@ -80,3 +80,15 @@ The registry must reject duplicate identifiers, unsupported API versions, unknow
 Deep learning and foundation models are first class research targets, not optional demonstartion plugins. Support- point, quantile and distribution predictions through explicitly versioned extensions to the common result contract. Do not squeeze probabilistic outputs into a point-only schema without docuementinbg the reduction.
 
 For pretrained models, record: checkpoint identifier and revision, library version, license, context length, sampling settings, device and adaption mode. Zero-shot, few-shot and fine-tuned runs must remain distinct cohorts. Unknown training-data overlap must be reported rather than assumed absent. 
+
+# 07. Discovery and Dependency Management 
+
+Stage 1: explicit built-in registration and validated factories
+Stage 2: optional dependency group for model families
+Stage 3: trusted external packages discovered through Python entry points if a cocnrete use case emerges.
+
+A future entry-point group could be `ts_forecasting_lab.models`; this is a proposed name. Discovery must be deterministic, report conflicts and avoid importing heavy weight optional libraries unless requested. Missing dependencies should produce actionable errors. Do not install packages automatically during an experiment. 
+
+Plugins execute Python code with process privileges; registration is not a security sandbox. Only trusted implementation should run in-process. External untrusted code requires a separately designed isolated boundary. Never load arbitrary pickle/checkpoint files from untrusted sources. 
+
+# 08. Execution and Failure Semantics
