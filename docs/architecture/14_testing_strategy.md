@@ -23,3 +23,15 @@ Reported local regression result on 27 November: **194 passed, 1 warning in 1.87
 | Deployment | Verify installed/runtime behaviour | Clean install, batch inference, API later |
 
 Prefer many fast deterministic unit tests, focused integration tests and a smaller set of costly benchmark tests. A passing test count is not a substitute for requirement coverage. 
+
+# 04. Mathematical Oracle
+
+For the existing synthetic experiment, observations are 0 through 19 at daily frequency. Expanding training starts at 10 observations; horizon and step are 3; gap is zero. Seasonal naive with season length 1 produces three folds and nine forecast records. Each fold has errors (prediction minus actual) -1, -2, -3.
+
+- MAE = (1+2+3)/3 = 2.
+- MSE = (1+4+9)/3 = 14/3.
+- RMSE = sqrt(14/3) ≈ 2.160247.
+- Signed bias = -2.
+- Horizon MAE = 1, 2, 3.
+
+Use hand-derived expectations rather than calculating expected values with the same implementation under test. Compare floating-point values with explicit tolerances. Add independent oracles for Mean Forecaster, seasonal periods, scaling metrics and probabilistic scores.
