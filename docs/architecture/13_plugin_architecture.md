@@ -102,3 +102,19 @@ Plugins execute Python code with process privileges; registration is not a secur
 7. Evaluate and persist through existing engines. 
 
 Model errors should include Model ID, fold ID and actionable context without leaking secrets. Optional retry policies must not alter the scientific protocol. Resource limits and device selection belong to orchestration/deployment, not evaluation.
+
+# 09. Versioning and Reproducibility 
+
+Record model ID, implementation version, plugin API version, resolved parameters, package versions, source revision, seed and checkpoint revision where relevant. API=breaking changes require a documented migration and compatibility tests. Identical model names do not imply identical implementations or comparable runs. 
+
+# 10. Acceptance Tests
+
+- Register two built-in models and instantiate each without modifying the runner.
+- Reject duplicate IDs, unknown models, invalid parameters and incompatible capabilities.
+- Verify fresh instances across folds and no temporal leakage. 
+- Verify optional dependency absence does not break unrealted models.
+- Compare both models on identical folds and matched forecast records.
+- Verify tracking captures resolved identity and parameters.
+- Later: contract tests for quantiles, global models, checkpoint loading and external discovery.
+
+# 11. Implementation Sequence
