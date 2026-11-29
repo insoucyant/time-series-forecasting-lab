@@ -70,4 +70,13 @@ The registry must reject duplicate identifiers, unsupported API versions, unknow
 
 # 06. Model Family Indegration 
 
+| Family | Adapter responsibility | Scientific safeguards |
+|---|---|---|
+| Statistical |
+| Machine Learning |
+| Deep Learning |
+| Foundation Models |
 
+Deep learning and foundation models are first class research targets, not optional demonstartion plugins. Support- point, quantile and distribution predictions through explicitly versioned extensions to the common result contract. Do not squeeze probabilistic outputs into a point-only schema without docuementinbg the reduction.
+
+For pretrained models, record: checkpoint identifier and revision, library version, license, context length, sampling settings, device and adaption mode. Zero-shot, few-shot and fine-tuned runs must remain distinct cohorts. Unknown training-data overlap must be reported rather than assumed absent. 
