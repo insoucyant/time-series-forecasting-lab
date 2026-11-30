@@ -73,7 +73,18 @@ For foundation models, use lightweight mocks for routine adapter tests and separ
 
 # 09. Test Engineering Conventions
 
+Keep tests at module level or in discoverable test classes; use `test_` naming. Use fixtures for reusable inputs, parametrization for boundary cases, and explicit assertions on exception type and stable message fragments. Avoid dependencies or test order, local absolute paths, netwrok access or prior experiment outputs. Fix implementation defects rather than weakening valid assertions. Review collected counts to catch accidentally nested tests. 
 
+Commands:
+
+```powershell
+python -m pytest tests/test_artifact_writer.py -vv --tb=short
+python -m pytest tests/test_artifact_writer.py --collect-only -q
+python -m pytest -q
+python scripts/experiment_01.py
+```
+
+Future markers such as `slow`, `gpu`, `network` and `benchmark` must be registered before use. Keep routine tests offline; schedule expensive tests separately. Coverage tooling and thresholds should be introduced after measuring a baseline; no arbitrary coverage claim is made here.  
 
 ---
 
