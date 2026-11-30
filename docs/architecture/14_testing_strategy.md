@@ -35,3 +35,16 @@ For the existing synthetic experiment, observations are 0 through 19 at daily fr
 - Horizon MAE = 1, 2, 3.
 
 Use hand-derived expectations rather than calculating expected values with the same implementation under test. Compare floating-point values with explicit tolerances. Add independent oracles for Mean Forecaster, seasonal periods, scaling metrics and probabilistic scores.
+
+# 05. Component Test Matrix
+
+| Component | Positive Cases | Negative/boundary cases |
+|---|---|---|
+| Dataset | Valid frequence, sorted timestamps | Missing values, duplicate timestamps, irregularity, invalid types | 
+| Splitter | Expanding/sliding, horizon, step, gap | Insufficient history, invalid sizes, unsupported multi-series |
+| Models | Known predictions, fresh instances | Predict before fit, insufficient history, invalid parameters | 
+| Runner | Correct fold records and IDs | Fit/predict failure, wrong horizon, reused instance | 
+| Evaluation | Hand-derived metrics, grouped outputs | Empty, nonfinite, duplicate keys, failed status, mixed identities | 
+| Tracking | Five files, round trip, unique run | Invalid IDs, mismatched data, duplicate run, invalid JSON | 
+| Registry/plugins | Factory resolutions, capabilities | Unknown ID, duplicate, unavailable dependency | 
+| Serving | Approved artifact inference | Invalid request, unsupported horizon, corrupt artifact |
