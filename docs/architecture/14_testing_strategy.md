@@ -48,3 +48,13 @@ Use hand-derived expectations rather than calculating expected values with the s
 | Tracking | Five files, round trip, unique run | Invalid IDs, mismatched data, duplicate run, invalid JSON | 
 | Registry/plugins | Factory resolutions, capabilities | Unknown ID, duplicate, unavailable dependency | 
 | Serving | Approved artifact inference | Invalid request, unsupported horizon, corrupt artifact |
+
+---
+
+# 06. Temporal and Scientific Validity 
+
+For every fold, training must precede the forecast targets, respecting the configured gap. Fir preprocessing, scaling, feature selection and hyperparameter tuning using only permissible history. Future covariates must be genuinely available at forecast origin. Add perturbation tests: changing held-out target values must not change predictions for the same origin. Test overalapping folds without incorrectly treating repeated target timestamps as duplicate forecast keys. 
+
+Comparisons require matching dataset identity, series, origin, target timestamp, horizon and protocol. Report missing predictions and failure rates. Do not silently compare models on different subsets. Statistical inference must account for dependent errors from overlapping horizons and multiple comparisons. Test MASE denominators against training-only history; define zero-denominator behavior explicitly. 
+
+# 07. Deep Learning and Foundation Model Testing 
