@@ -79,7 +79,9 @@ For foundation models, use lightweight mocks for routine adapter tests and separ
 
 # 10. CI and Release Gates
 
+Proposed CI: clean environment installation, lint/type checks once configured, fast tests on supported Python versions, integration smoke tests and optional scheduled benchmark jobs. Start with Windows and Linux compatibility where feasible. Pin dependencies and record environment information. Treat new unexplained warnings as review items; investigate the existing warning rather than suppressing it blindly.
 
+Release gate: all required tests pass, fresh experiment produces expected metrics and artifacts, no unintended tracked outputs, documentation matches contracts, known limitations recorded, and reproducibility instructions verified from a clean checkout.  
 
 ---
 
