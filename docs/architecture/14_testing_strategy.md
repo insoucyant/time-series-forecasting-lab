@@ -58,3 +58,7 @@ For every fold, training must precede the forecast targets, respecting the confi
 Comparisons require matching dataset identity, series, origin, target timestamp, horizon and protocol. Report missing predictions and failure rates. Do not silently compare models on different subsets. Statistical inference must account for dependent errors from overlapping horizons and multiple comparisons. Test MASE denominators against training-only history; define zero-denominator behavior explicitly. 
 
 # 07. Deep Learning and Foundation Model Testing 
+
+Use tiny synthetic tensors for shape, masking, loss, gradient and device tests. Verify finite gradients, parameters updates, train/eval modes, checkpoint round trips and deterministic behavior with documented tolerances. Test probabilitic outputs for quantile ordering, valid distribution parameters and calibration metrics. A small overfit test can diagnose optimization plumbing, but is not generalized evidence. 
+
+For foundation models, use lightweight mocks for routine adapter tests and separately marked real-checkpoint smoke tests. Verify pinned revisions, context truncation, frequency handling, output alignment, sampling settings, and zero-shot/fine-tuning separation. Report possible pretraining overlap with public benchmarks. Never require large downloads or GPUs for teh default unit suite. 
