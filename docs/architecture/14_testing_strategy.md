@@ -67,7 +67,9 @@ For foundation models, use lightweight mocks for routine adapter tests and separ
 
 # 08. Reproducibility and Artifact Integrity 
 
+Use pytest `tmp_path` for isloated filesystem tests. Verify expected filenames, contents, identity consistency and overwrite rejection. Current CSV round-trip tests cover simple fixtures, not arbitrary dtype preservation. Future tests must cover timestamp/timezone round trips, checksums, atomic finalization, simulated write failure, recovery and Windows reserved names. Reject invalid metadata before filesystem side effects. 
 
+Test duplicate run protection with different candidate contents as an additional hardening case. The current byte comparison confirms unchanged output contents for the tested repeat invocation, not protection from external mutation.
 
 ---
 
