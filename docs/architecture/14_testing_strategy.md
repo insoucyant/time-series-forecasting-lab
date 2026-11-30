@@ -62,3 +62,35 @@ Comparisons require matching dataset identity, series, origin, target timestamp,
 Use tiny synthetic tensors for shape, masking, loss, gradient and device tests. Verify finite gradients, parameters updates, train/eval modes, checkpoint round trips and deterministic behavior with documented tolerances. Test probabilitic outputs for quantile ordering, valid distribution parameters and calibration metrics. A small overfit test can diagnose optimization plumbing, but is not generalized evidence. 
 
 For foundation models, use lightweight mocks for routine adapter tests and separately marked real-checkpoint smoke tests. Verify pinned revisions, context truncation, frequency handling, output alignment, sampling settings, and zero-shot/fine-tuning separation. Report possible pretraining overlap with public benchmarks. Never require large downloads or GPUs for teh default unit suite. 
+
+---
+
+# 08. Reproducibility and Artifact Integrity 
+
+
+
+---
+
+# 09. Test Engineering Conventions
+
+
+
+---
+
+# 10. CI and Release Gates
+
+
+
+---
+
+# 11. Requirements Traceability
+
+
+
+---
+
+# 12. Implementation Sequence 
+
+Maintain the existing 194-test baseline; add Mean Forecaster unit and matched-comparison integration tests next. Expand data and metric validation, registry contracts and CI as components arrive. Add neural and pretrained-model suites alongside their adapters, not after the entire model library is built. Introduce performance and deployment gates when workloads justify them. 
+
+---
