@@ -85,7 +85,7 @@ For foundation models, use lightweight mocks for routine adapter tests and separ
 
 # 11. Requirements Traceability
 
-
+Maintain a mapping from architecture requirements to test file/test case, expected result and status. For each defect, add or strengthen a regression test. Record test counts, duration, environment and revision with release evidence. Scientific claims require separate benchmark protocols, uncertainty estimates and reproducible analysis scripts. 
 
 ---
 
