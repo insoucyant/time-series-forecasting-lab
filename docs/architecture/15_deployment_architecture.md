@@ -116,6 +116,12 @@ Release evidence includes Git revision/tag, dependency lock, test results, suppo
 
 # 12. Incremental Implementation and Acceptance 
 
+1. Verify clean local installation and the existing synthetic experiment.
+2. Establish CI regression on supported environments.
+3. Add optional model-family environments and CPU/GPU smoke tests.
+4. Add remote batch execution and artifact synchronization when benchmark scale requires it. 
+5. Implement batch serving with approved artifacts; consider API and container later.
 
+Acceptance for the initial stage: a clean checkout runs the core suite and experiment without external services, generates a new run directory, leaves Git clean of generated artifacts, and documents environment requirements. This has not been independently verified on a clean machine. 
 
 ---
