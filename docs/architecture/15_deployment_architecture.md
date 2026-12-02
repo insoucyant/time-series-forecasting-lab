@@ -6,7 +6,7 @@ Define how the laboratory can be installed, executed and eventually operated acr
 
 # 02. Deployment Principles
 
-
+Local-first, offline-capable core; portable configuration; pinned dependencies; explicit resource requirements; immutable run evidence; least privilege; no decrets in source or artifacts. Introduce infrastructure only when a measured need justifies it. Keep training, evaluation and serving separable. 
 
 ---
 
