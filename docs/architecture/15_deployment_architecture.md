@@ -54,7 +54,20 @@ Use validated configuration from the existing configuration architecture. Separa
 
 # 06. Storage and Artifact Lifecycle
 
+Current output layout:
 
+```text
+artifacts/experiments/<experiment_name>/<run_id>/
+    forecasts.csv
+    metrics_overall.csv
+    metrics_by_fold.csv
+    metrics_by_horizon.csv
+    metadata.json
+```
+
+The directory is ignored by Git. This preserves local files but does not back them up. Older development runs may be incomplete and must not be treated as finalized evidence. Future tracking manifests, checksums, atomic publication and failure recovery follow document 12. Do not silently migrate historical outputs.
+
+For remote research execution, use a versioned artifact store or explicitly managed filesystem with access control, retention and backups. Separate raw datasets, model caches, temporary files and finalized evidence. Define retention by scientific value, license and cost; never delete the sole copy of a research result automatically. Verify restired artifacts using checksums when available. 
 
 ---
 
