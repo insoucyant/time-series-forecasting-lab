@@ -110,7 +110,7 @@ Use structured logs with run IDs, component names and failure context as describ
 
 # 11. Release and Rollback
 
-
+Release evidence includes Git revision/tag, dependency lock, test results, supported environment, known limitations and a reproducible smoke experiment. Rollback means selecting a previously verified code/model version, not rewriting historical runs. Configuration/schema changes require compatibility notes and migration tests. For remote deployment, verify backup and restore procedures before relying on the system. 
 
 ---
 
