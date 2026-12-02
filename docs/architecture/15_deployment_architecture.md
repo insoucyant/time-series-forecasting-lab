@@ -104,7 +104,7 @@ Serving must consume approved fitted artifacts and must not silently train. Vali
 
 # 10. Observability and Security 
 
-
+Use structured logs with run IDs, component names and failure context as described in document 10. Monitor execution failure, latency, memory, disk capacity and artifact publication. Avoid logging raw sensitive observations or tokens. Use trusted dependencies and checkpoint sources; unsafe deserailization is prohibited for untrusted artifacts. Restrict write access to finalized research evidence. 
 
 --- 
 
