@@ -48,7 +48,7 @@ Optional dependency groups should separate statistical, ML, deep learning, found
 
 # 05. Configuration and Runtime Boundaries 
 
-
+Use validated configuration from the existing configuration architecture. Separate experiment parameters from deployment settings such as artifact root, device, worker count, cache path and logging level. Environment variables may supply deployment overrides and secrets; record sanitized resolved values, never credentials. Validate paths and resource compatibility before execution. 
 
 ---
 
