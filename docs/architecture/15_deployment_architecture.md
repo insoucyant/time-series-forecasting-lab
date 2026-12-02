@@ -88,7 +88,9 @@ Do not require Kubernetes, a database, a message broker or cloud accounts for th
 
 # 08. Resource Management 
 
+Estimate compute from model size, training windows, batch size, horizon, number of folds, seeds and datasets. Record wait time, peak memory where measurable, hardware and precision. Set explicit device selection and fail clearly when requirements cannot be met. Do not silently switch GPU to CPU or reduce context length without recording the changed protocol. 
 
+For foundation models, pin checkpoint revisions, respect licenses, cache weights outside Git and distinguish download time from inference time. For neural training, store checkpoints and optimizer state only where needed for reproducible resumption. Bound concurrency to available memory; isolate independent runs and avoid sharing mutable model state. 
 
 --- 
 
