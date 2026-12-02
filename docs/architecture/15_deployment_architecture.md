@@ -96,7 +96,9 @@ For foundation models, pin checkpoint revisions, respect licenses, cache weights
 
 # 09. Containerization and Serving 
 
+Containerization is a later packaging option. Use a pinned base image, locked dependencies, non-root runtime and mounted artifact/configuration paths. Build separate CPU/GPU images only if required. Do not bake secrets or large datasets into images. 
 
+Serving must consume approved fitted artifacts and must not silently train. Validate request schemas, model versions, input limits and readiness. Add authentication, TLS, timeouts, rate limits and monitoring before exposing and API publicly. Batch inference is the first serving milestone; online service is optional and follows demonstrated demand.  
 
 ---
 
