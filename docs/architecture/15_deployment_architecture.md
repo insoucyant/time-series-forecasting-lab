@@ -12,7 +12,19 @@ Local-first, offline-capable core; portable configuration; pinned dependencies; 
 
 # 03. Environment Topology 
 
+```mermaid
+flowchart TD
+A[Git repository and dependency lock] --> B[Local developer environment]
+A --> C[CI clean environment]
+A --> D[Research CPU/GPU worker]
+B --> E[Local experiment artifacts]
+D --> F[Versioned research artifact storage]
+F --> G[Approved model artifact]
+G --> H[Batch inference or optional API]
+C --> I[Test and release evidence]
+```
 
+The current working environment is Windows with VS Code and Python. The repository has `pyproject.toml` and `uv.lock`; the reported workflow uses a local virtual environment. CI, remote workers, shared artifact storage and API hosting are proposed, not verified deployments. 
 
 ---
 
