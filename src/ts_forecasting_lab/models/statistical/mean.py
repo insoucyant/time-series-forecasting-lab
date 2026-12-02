@@ -22,3 +22,38 @@ class MeanForecaster(BaseForecaster):
 
         self.mean_: float | None = None 
 
+    def fit(
+            self, 
+            data: pd.DataFrame,
+            **kwargs: Any,
+    ) -> BaseForecaster:
+        """Calculate the mean of the training data."""
+
+        if "y" not in data.columns:
+            raise ValueError(
+                "Input data must contain a 'y' column."
+            )
+
+        if data.empty:
+            raise ValueError(
+                "Training data must not be empty."
+            )
+
+        if not pd.api.types.is_numeric_dtype(data["y"]):
+            raise ValueError(
+                "Target value must be numeric."
+            ) 
+
+        values = data["y"].to_numpy(dtype=np.float64)
+
+        if not np.isfinite(values).all():
+            raise ValueError(
+                "Target values must be finite."
+            )
+
+        self.mean_ = float(np.mean(values))
+        self.is_fitted = True
+
+        return self 
+        
+
