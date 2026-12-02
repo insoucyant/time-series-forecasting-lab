@@ -73,7 +73,16 @@ For remote research execution, use a versioned artifact store or explicitly mana
 
 # 07. Execution Profiles 
 
+| Profile | Intended workload | Infrastructure |
+|---|---|---|
+| Developer | Unit tests, small experiments | Local CPU, optional GPU | 
+| CI | Clean install and regression | Ephemeral CPU worker |
+| Research CPU | Statistical/ML benchmarks | Local or remote batch workers |
+| Research GPU | Neural training, pretrained inference/fine-tuning | Compatible accelerator, pinned runtime | 
+| Batch serving | Approved model inference | Scheduled processor or container |
+| Online serving | Request-based inference if justified | API runtime, health checks, resource limits | 
 
+Do not require Kubernetes, a database, a message broker or cloud accounts for the initial research platform.  
 
 ---
 
