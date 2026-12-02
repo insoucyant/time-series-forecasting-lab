@@ -30,7 +30,19 @@ The current working environment is Windows with VS Code and Python. The reposito
 
 # 04. Packaging and Installation 
 
+Use the existing Python package and dependency declarations. A clean checkout must be installed without copying a virtual environment from another machine. The project declares Python>=3.10; actual supported versions should be tested before publishing a compatible matrix. 
 
+Example local setup using the existing lockfilem where uv is isntalled:
+
+```powershell
+uv sync --locked
+uv run python -m pytest -q
+uv run python scripts/experiment_01.py
+```
+
+Validate these commands on a clean checkout before declaring them release instructions. An editable pip installation in a fresh virtual environment remains a development alternative, but is no tequivalent to a lockfile-resolved environment unless dependencies are pinned. Never commit `.venv/`
+
+Optional dependency groups should separate statistical, ML, deep learning, foundation and serving workloads when implemented. CPU-only core installation must not require CUDA or pretrained checkpoints. record accelerator, driver and framework versions of GPU experiments.  
 
 ---
 
