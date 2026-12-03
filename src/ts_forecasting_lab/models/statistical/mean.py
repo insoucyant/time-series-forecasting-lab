@@ -86,5 +86,24 @@ class MeanForecaster(BaseForecaster):
             model_name=self.model_name,
             metadata={"training_mean": self.mean_},
         )
+
+    def save(self, path: Path) -> None:
+        """Save the model to disk."""
+
+        joblib.dump(self, Path)
+
+
+    @classmethod
+    def load(cls, path: Path) -> BaseForecaster:
+        """Load a previously saved model."""
+
+        model = joblib.load(path)
+
+        if not isinstance(model, cls):
+            raise TypeError(
+                f"Loaded object is not a {cls.__name__}"
+            )
+
+        return model 
         
 
