@@ -27,5 +27,15 @@ def test_mean_calculation(sample_data):
 
     assert model.mean_ == pytest.approx(4.5), "Mean calculation is incorrect."
 
-    
-    
+
+def test_forecast_values(sample_data):
+    """Test that the forecast values are correct."""
+
+    model = MeanForecaster()
+    model.fit(sample_data)
+    result = model.predict(horizon=3)
+
+    assert result.predictions == pytest.approx(
+        [4.5, 4.5, 4.5]
+    ), "Forecasted values are incorrect."
+
