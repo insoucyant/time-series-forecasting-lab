@@ -57,4 +57,15 @@ def test_forecast_length(sample_data, horizon):
         f"Result horizon {result.horizon} does not match specified horizon {horizon}."
     )
 
+def test_forecast_steps(sample_data):
+    """Test that the forecast steps are correct."""
+
+    model = MeanForecaster()
+    model.fit(sample_data)
+    result = model.predict(horizon=5)
+
+    assert result.predictions["step"].tolist() == [
+        1, 2, 3, 4, 5
+    ], "Forecast steps are incorrect."
+
 
