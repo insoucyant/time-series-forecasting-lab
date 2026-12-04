@@ -20,5 +20,12 @@ def sample_data():
         "y": list(range(10))
     })
 
+def test_mean_calculation(sample_data):
+    """Test that the mean is calculated correctly."""
+    model = MeanForecaster()
+    model.fit(sample_data)
 
+    assert model.mean_ == pytest.approx(4.5), "Mean calculation is incorrect."
+
+    
     
