@@ -35,7 +35,7 @@ def test_forecast_values(sample_data):
     model.fit(sample_data)
     result = model.predict(horizon=3)
 
-    assert result.predictions == pytest.approx(
+    assert result.predictions["yhat"].tolist() == pytest.approx(
         [4.5, 4.5, 4.5]
     ), "Forecasted values are incorrect."
 
