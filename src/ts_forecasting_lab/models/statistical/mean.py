@@ -9,7 +9,7 @@ import numpy as np
 
 from ts_forecasting_lab.models.base import (
     BaseForecaster,
-    ForecastResults,
+    ForecastResult,
 )
 
 class MeanForecaster(BaseForecaster):
@@ -61,7 +61,7 @@ class MeanForecaster(BaseForecaster):
             self,
             horizon: int, 
             **kwargs: Any,
-    ) -> ForecastResults:
+    ) -> ForecastResult:
         """Return the mean of the training data as the forecast for the specified horizon."""
 
         self._check_is_fitted()
@@ -80,7 +80,7 @@ class MeanForecaster(BaseForecaster):
             }
         )
 
-        return ForecastResults(
+        return ForecastResult(
             predictions=predictions,
             horizon=horizon,
             model_name=self.model_name,
