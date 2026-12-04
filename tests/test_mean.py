@@ -39,3 +39,22 @@ def test_forecast_values(sample_data):
         [4.5, 4.5, 4.5]
     ), "Forecasted values are incorrect."
 
+@pytest.mark.parametrize(
+    "horizon",
+    [1, 3, 10, 100],
+)
+def test_forecast_length(sample_data, horizon):
+    """Test that the forecast length matches the specified horizon."""
+
+    model = MeanForecaster()
+    model.fit(sample_data)
+    result = model.predict(horizon=horizon)
+
+    assert len(result.predictions) == horizon, (
+        f"Forecast length {len(result.predictions)} does not match horizon {horizon}."
+    )
+    assert result.horizon == horizon, (
+        f"Result horizon {result.horizon} does not match specified horizon {horizon}."
+    )
+
+
