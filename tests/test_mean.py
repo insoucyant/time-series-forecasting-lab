@@ -102,3 +102,17 @@ def test_mean_for_different_series(values, expected_mean):
         f"Forecasted values are incorrect for values {values}."
         f"Expected {[expected_mean] * 3}, got {result.predictions['yhat'].tolist()}."
     )
+
+
+# Input Validation Tests
+
+def test_missing_target_column():
+    """Test that an error is raised if the 'y' column is missing."""
+    
+    data = pd.DataFrame({"sales": [1, 2, 3]})
+    model = MeanForecaster()
+
+    with pytest.raises(ValueError, match="y"):
+        model.fit(data)
+
+def 
