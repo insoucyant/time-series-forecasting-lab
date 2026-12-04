@@ -68,4 +68,37 @@ def test_forecast_steps(sample_data):
         1, 2, 3, 4, 5
     ], "Forecast steps are incorrect."
 
+@pytest.mark.parametrize(
+    "values, expected_mean",
+    [
+        ([5, 5, 5, 5], 5.0),
+        ([-10, -20, -30], -20.0),
+        ([0, 0, 0], 0.0),
+        ([6], 6.0),
+        ([2.5, 3.5, 4.5], 3.5),
+    ],
+)
+def test_mean_for_different_series(values, expected_mean):
+    """Test that the mean is calculated correctly for different series."""
 
+    data = pd.DataFrame({"y": values})
+    model = MeanForecaster()
+    model.fit(data)
+    result = model.predict(horizon=3)
+
+    assert model.mean_ == pytest.approx(expected_mean), (
+        f"Mean calculation is incorrect for values {values}."
+        f"Expected {expected_mean}, got {model.mean_}."
+    )
+
+    assert model.mean_ == pytest.approx(expected_mean), (
+        f"Mean calculation is incorrect for values {values}."
+        f"Expected {expected_mean}, got {model.mean_}."
+    )
+
+    assert result.predictions["yhat"].tolist() == pytest.approx(
+        [expected_mean] * 3
+    ), (
+        f"Forecasted values are incorrect for values {values}."
+        f"Expected {[expected_mean] * 3}, got {result.predictions['yhat'].tolist()}."
+    )
