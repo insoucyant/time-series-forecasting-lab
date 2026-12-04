@@ -105,5 +105,21 @@ class MeanForecaster(BaseForecaster):
             )
 
         return model 
+
+    def get_model_info(self) -> dict[str, Any]:
+        """Return model metadata."""
+
+        info = super().get_model_info()
+
+        info.update(
+            {
+                "model_type": "baseline",
+                "supports_exogenous_variables": False,
+                "support_probabilistic_forecast": False,
+            }
+           
+        )
+
+        return info 
         
 
