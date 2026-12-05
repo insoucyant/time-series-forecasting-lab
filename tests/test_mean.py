@@ -181,3 +181,12 @@ def test_model_state_after_fit(sample_data):
     assert model.is_fitted is True, "Model should be fitted after calling fit()."
     assert model.mean_ == pytest.approx(4.5), "Mean should be calculated correctly after fitting."
 
+def test_fit_returns_self(sample_data):
+    """Test that the fit method returns the model instance itself."""
+
+    model = MeanForecaster()
+
+    fitted_model = model.fit(sample_data)
+
+    assert fitted_model is model, "fit() should return the model instance itself."
+
