@@ -264,11 +264,12 @@ def test_forecast_result_type(sample_data):
     )
 
 def test_forecast_metadata(sample_data):
-    """Test that the forecast metadata contains the correct training mean."""
+    """Test that the forecast metadata contains the correct model name and the correct training mean."""
 
     model = MeanForecaster()
     model.fit(sample_data)
-    model.predict(horizon=3)
+    result = model.predict(horizon=3)
+
 
     assert result.model_name == "mean", (
         "Forecast metadata should contain the correct model name."
@@ -277,3 +278,23 @@ def test_forecast_metadata(sample_data):
     assert model.mean_ == pytest.approx(4.5), (
         "Forecast metadata should contain the correct training mean."
     )
+
+
+def test_model_information():
+    """Test that get_model_info() returns the correct model information."""
+
+    model = MeanForecaster()
+    info = model.get_model_info()
+
+    assert info["model_name"] == "baseline", (
+        "get_model_info() should return the correct model name."
+    )
+
+    assert info["supports_exogenous_variables"] is False, (
+        "get_model_info() should indicate that the model does not support exogenous variables."
+    )
+
+    assert info["supports_probabilistic_forecast"] is False, (
+        "get_model_info() should indicate that the model does not support probabilistic forecasts."
+    )
+
