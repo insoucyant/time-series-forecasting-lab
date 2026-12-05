@@ -147,3 +147,15 @@ def test_non_finite_training_data(invalid_value):
         model.fit(data)
 
 
+@pytest.mark.parametrize(
+    "horizon",
+    [0, -1, -10],
+)
+def test_invalid_forecast_horizon(sample_data, horizon):
+    """Test that an error is raised if the forecast horizon is invalid."""
+
+    model = MeanForecaster()
+    model.fit(sample_data)
+
+    with pytest.raises(ValueError, match="horizon"):
+        model.predict(horizon=horizon)
