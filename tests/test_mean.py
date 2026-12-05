@@ -340,4 +340,46 @@ def test_model_load(sample_data, tmp_path):
     )
 
 
+def test_forecast_after_loading(sample_data, tmp_path):
+    """Test that the loaded model can still make forecasts."""
 
+    model = MeanForecaster()
+    model.fit(sample_data)
+
+    original_result = model.predict(horizon=5)
+
+    model_path = tmp_path / "mean_model.joblib"
+
+    model.save(model_path)
+
+    loaded_model = MeanForecaster.load(model_path)
+
+    loaded_result = loaded_model.predict(horizon=5)
+
+    pd.testing.assert_frame_equal(
+        original_result.predictions,
+        loaded_result.predictions,
+        check_dtype=True,
+        check_index_type=True,
+        check_column_type=True,
+        check_frame_type=True,
+        obj="Loaded model's predictions should match the original model's predictions."
+    )
+
+    assert original_result.metadata == loaded_result.metadata, (
+        "Loaded model's metadata should match the original model's metadata."
+    )
+
+    assert original_result.horizon == loaded_result.horizon, (
+        "Loaded model's horizon should match the original model's horizon."
+    )
+
+    assert original_result.model_name == loaded_result.model_name, (
+        "Loaded model's name should match the original model's name."
+    )
+
+    assert original_result.model_name == loaded_result.model_name, (
+        "Loaded model's name should match the original model's name."
+    )
+
+    
