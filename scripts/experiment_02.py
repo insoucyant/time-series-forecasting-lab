@@ -145,5 +145,15 @@ def main() -> None:
         len(combined_forecasts),
     )
 
-    
+    # 8. Display Model Comparison
+
+    print("\nModel Comparison:")
+
+    print(
+        comparison.to_string(
+            index=False,
+            float_format= lambda value: f"{value:.4f}"
+        )
+    )
+
 
