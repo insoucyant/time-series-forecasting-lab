@@ -252,4 +252,13 @@ def test_model_inherits_base_forecaster():
         "MeanForecaster should inherit from BaseForecaster."
     )
 
+def test_forecast_result_type(sample_data):
+    """Test that the predict method returns a ForecastResult instance."""
 
+    model = MeanForecaster()
+    model.fit(sample_data)
+    result = model.predict(horizon=3)
+
+    assert isinstance(result, ForecastResult), (
+        "predict() should return an instance of ForecastResult."
+    )
