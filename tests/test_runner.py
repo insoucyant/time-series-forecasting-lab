@@ -186,5 +186,48 @@ def test_rejects_reused_model_with_reset_state():
         )
 
 
+def test_runner_does_not_retain_previous_mocels():
+    """Previous fold models must be eligible for garbage collection."""
+
+    references = []
+
+    def tracked_factory():
+
+        gc.collect()
+
+        if len(references) >= 2:
+            assert references[-2]() is None 
+
+        model = SeasonalNaiveForecaster(
+            season_length=1
+        )
+
+        references.append(
+            weakref.ref(model)
+        )
+
+        return model 
+
+    result = run_backtest(
+        make_dataset(),
+        BacktestConfig(
+            strategy="expanding",
+            initial_train_size=10,
+            horizon=3,
+            step=3,
+        ),
+        tracked_factory,
+    )
+
+    assert result["fold_id"].nunique() == 3
+
+    gc.collect()
+
+    assert all(
+        reference() is None
+        for reference in references
+    )
+
+
     
     
