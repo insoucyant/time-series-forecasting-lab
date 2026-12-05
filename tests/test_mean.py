@@ -315,3 +315,29 @@ def test_model_save(sample_data, tmp_path):
 
     assert model_path.is_file(), "Model file should exist after saving."
 
+def test_model_load(sample_data, tmp_path):
+    """Test that a saved model can be loaded from disk."""
+
+    model = MeanForecaster()
+    model.fit(sample_data)
+
+    model_path = tmp_path / "mean_model.joblib"
+
+    model.save(model_path)
+
+    loaded_model = MeanForecaster.load(model_path)
+
+    assert isinstance(loaded_model, MeanForecaster), (
+        "Loaded model should be an instance of MeanForecaster."
+    )
+
+    assert loaded_model.is_fitted is True, (
+        "Loaded model should be marked as fitted."
+    )
+
+    assert loaded_model.mean_ == pytest.approx(4.5), (
+        "Loaded model should retain the correct mean value."
+    )
+
+
+
