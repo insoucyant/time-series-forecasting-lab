@@ -287,7 +287,7 @@ def test_model_information():
     model = MeanForecaster()
     info = model.get_model_info()
 
-    assert info["model_name"] == "baseline", (
+    assert info["model_name"] == "mean", (
         "get_model_info() should return the correct model name."
     )
 

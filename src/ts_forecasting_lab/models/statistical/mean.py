@@ -90,7 +90,7 @@ class MeanForecaster(BaseForecaster):
     def save(self, path: Path) -> None:
         """Save the model to disk."""
 
-        joblib.dump(self, Path)
+        joblib.dump(self, path)
 
 
     @classmethod
@@ -115,7 +115,7 @@ class MeanForecaster(BaseForecaster):
             {
                 "model_type": "baseline",
                 "supports_exogenous_variables": False,
-                "support_probabilistic_forecast": False,
+                "supports_probabilistic_forecast": False,
             }
            
         )
