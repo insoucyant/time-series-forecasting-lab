@@ -231,3 +231,25 @@ def test_fit_does_not_modify_input(sample_data):
         check_frame_type=True,
         obj="Input data should not be modified by fit() method."
     )
+
+
+def test_predict_before_fit():
+    model = MeanForecaster()
+
+    with pytest.raises(RuntimeError, match="fitted"):
+        model.predict(horizon=3)
+
+
+# Model persistence tests (save/load) and interface tests.
+#*********************************************************
+
+def test_model_inherits_base_forecaster():
+    """Test that MeanForecaster inherits from BaseForecaster."""
+
+    model = MeanForecaster()
+
+    assert isinstance(model, BaseForecaster), (
+        "MeanForecaster should inherit from BaseForecaster."
+    )
+
+
