@@ -159,6 +159,32 @@ def test_fresh_models_across_many_folds():
     assert result["fold_id"].nunique() == 88
     assert len(result) == 264 
 
+def test_rejects_reused_model_with_reset_state():
+    """Resetting fitted state must not bypass identity validation."""
+
+    shared_model = SeasonalNaiveForecaster(
+        season_length=1
+    )
+
+    def reused_factory():
+        shared_model.is_fitted = False
+        return shared_model
+
+    with pytest.raises(
+        ValueError,
+        match="fresh model per fold",
+    ):
+        run_backtest(
+            make_dataset(),
+            BacktestConfig(
+                strategy="expanding",
+                initial_train_size=10,
+                horizon=3,
+                step=3,
+            ), 
+            reused_factory,
+        )
+
 
     
     
