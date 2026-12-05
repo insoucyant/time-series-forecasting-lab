@@ -4,6 +4,8 @@
 
 import pandas as pd
 import pytest
+import gc
+import weakref 
 
 from ts_forecasting_lab.backtesting.runner import run_backtest, RESULT_COLUMNS
 from ts_forecasting_lab.backtesting.splitter import BacktestConfig
@@ -135,6 +137,27 @@ def test_backtesting_output_can_be_evaluated():
     assert evaluation.overall.loc[0, "rmse"] == pytest.approx(
         (14 / 3) ** 0.5
     )
+
+def test_fresh_models_across_many_folds():
+    """Fresh model instances must be accepted across many folds."""
+
+    dataset = make_dataset(100)
+
+    config = BacktestConfig(
+        strategy="expanding",
+        initial_train_size=10,
+        horizon=3,
+        step=1,
+    )
+
+    result = run_backtest(
+        dataset,
+        config,
+        factory,
+    )
+
+    assert result["fold_id"].nunique() == 88
+    assert len(result) == 264 
 
 
     

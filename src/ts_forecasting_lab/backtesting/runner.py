@@ -8,6 +8,7 @@ from collections.abc import Callable
 from uuid import uuid4 
 
 import pandas as pd
+import weakref 
 
 from ts_forecasting_lab.backtesting.splitter import BacktestConfig, generate_folds
 from ts_forecasting_lab.data.dataset import ForecastDataset
@@ -42,16 +43,31 @@ def run_backtest(
         raise ValueError("run_id must be a non-empty string.")
 
     records: list[dict[str, object]] = []
-    seen_model_instances: set[int] = set()
+    seen_model_instances: list[
+        weakref.ReferenceType[BaseForecaster]
+    ] = []
     for fold in folds:
         model = model_factory()
         if not isinstance(model, BaseForecaster):
             raise TypeError("model_factory must return a BaseForecaster.")
         if model.is_fitted:
             raise ValueError("model_factory must return an unfitted model.")
-        if id(model) in seen_model_instances:
-            raise ValueError("model_factory must return a fresh model per fold.")
-        seen_model_instances.add(id(model))
+
+        seen_model_instances = [
+            reference 
+            for reference in seen_model_instances
+            if reference() is not None
+        ]
+
+        if any(
+            reference() is model
+            for reference in seen_model_instances
+        ):
+            raise ValueError(
+                "model_factory must return a fresh model per fold."
+            )
+
+        seen_model_instances.append(weakref.ref(model))
 
         train = frame.iloc[fold.train_slice][[dataset.target_col]].copy()
         train = train.rename(columns={dataset.target_col: "y"})
