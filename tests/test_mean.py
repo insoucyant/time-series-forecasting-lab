@@ -190,3 +190,24 @@ def test_fit_returns_self(sample_data):
 
     assert fitted_model is model, "fit() should return the model instance itself."
 
+def test_refitting_updates_mean():
+    """Test that refitting the model updates the mean correctly."""
+
+    model = MeanForecaster()
+
+    first_data = pd.DataFrame({"y": [1, 2, 3]})
+    second_data = pd.DataFrame({"y": [10, 20, 30]})
+
+    model.fit(first_data)
+
+    assert model.mean_ == pytest.approx(2.0), "Mean should be 2.0 after first fit."
+
+    model.fit(second_data)
+
+    assert model.mean_ == pytest.approx(20.0), "Mean should be updated to 20.0 after refitting."
+
+    result = model.predict(horizon=3)
+
+    assert result.predictions["yhat"].tolist() == pytest.approx(
+        [20.0, 20.0, 20.0]
+    ), "Forecasted values should reflect the updated mean after refitting."
