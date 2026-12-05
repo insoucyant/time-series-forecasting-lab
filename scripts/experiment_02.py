@@ -15,6 +15,9 @@ from ts_forecasting_lab.models.statistical.mean import (
 from ts_forecasting_lab.backtesting.splitter import (
     BacktestConfig,
 )
+from ts_forecasting_lab.backtesting.runner import (
+    run_backtest,
+)
 from ts_forecasting_lab.evaluation.runner import (
     evaluate_forecasts,
 )
@@ -65,7 +68,7 @@ def main() -> None:
     # MeanForecaster(): An existing model instance
     # lambda: MeanForecaster(): Function that creates a new model instance. 
 
-    # 4. Execute the Backtetsing experiments. Run and evaluate each model.
+    # 4. Execute the Backtesting experiments. Run and evaluate each model.
 
     forecast_frames = []
     evaluation_frames = []
@@ -79,7 +82,7 @@ def main() -> None:
         forecasts = run_backtest(
             dataset=dataset,
             config=config,
-            model_factory=model_factory
+            model_factory=model_factory,
             run_id=run_id, 
         )
 
@@ -89,4 +92,15 @@ def main() -> None:
         overall_metrics = evaluation.overall.copy()
         overall_metrics["model_id"] = model_id
         evaluation_frames.append(overall_metrics)
+
+
+    # Combine and display results
+    # 5. Combine forecast observations
+
+    combined_forecasts = pd.concat(
+        forecast_frames,
+        ignore_index=True,
+    )
+
+    
 
