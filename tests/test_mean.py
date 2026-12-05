@@ -159,3 +159,16 @@ def test_invalid_forecast_horizon(sample_data, horizon):
 
     with pytest.raises(ValueError, match="horizon"):
         model.predict(horizon=horizon)
+
+
+# Model Lifecycle Tests
+#**********************
+
+def test_initial_model_state():
+    """Test that the model is not fitted upon initialization."""
+
+    model = MeanForecaster()
+
+    assert not model.is_fitted, "Model should not be fitted upon initialization."
+    assert model.mean_ is None, "Mean should be None upon initialization."
+
