@@ -115,4 +115,13 @@ def test_missing_target_column():
     with pytest.raises(ValueError, match="y"):
         model.fit(data)
 
-def 
+def test_empty_training_data():
+    """Test that an error is raised if the training data is empty."""
+
+    data = pd.DataFrame({"y": []})
+    model = MeanForecaster()
+
+    with pytest.raises(ValueError, match="empty"):
+        model.fit(data)
+
+
