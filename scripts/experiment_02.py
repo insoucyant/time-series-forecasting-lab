@@ -52,3 +52,14 @@ def main() -> None:
         gap=0,
     )
 
+    # 3. Define model factories. Define the models to be compared.
+
+    model_factories = {
+        "seasonal_naive": lambda: SeasonalNaiveForecaster(
+            season_length=1
+        ),
+        "mean": MeanForecaster,
+    }
+
+    
+
