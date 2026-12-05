@@ -172,3 +172,12 @@ def test_initial_model_state():
     assert not model.is_fitted, "Model should not be fitted upon initialization."
     assert model.mean_ is None, "Mean should be None upon initialization."
 
+def test_model_state_after_fit(sample_data):
+    """Test that the model state is updated correctly after fitting."""
+
+    model = MeanForecaster()
+    model.fit(sample_data)
+
+    assert model.is_fitted is True, "Model should be fitted after calling fit()."
+    assert model.mean_ == pytest.approx(4.5), "Mean should be calculated correctly after fitting."
+
