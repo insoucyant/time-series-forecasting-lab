@@ -124,4 +124,13 @@ def test_empty_training_data():
     with pytest.raises(ValueError, match="empty"):
         model.fit(data)
 
+def test_non_numeric_training_data():
+    """Test that an error is raised if the training data is non-numeric."""
+
+    data = pd.DataFrame({"y": ["a", "b", "c"]})
+    model = MeanForecaster()
+
+    with pytest.raises(ValueError, match="numeric"):
+        model.fit(data)
+
 
