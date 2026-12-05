@@ -102,5 +102,25 @@ def main() -> None:
         ignore_index=True,
     )
 
+    # 6. Combine Evaluation Metrics
+
+    comparison = pd.concat(
+        evaluation_frames,
+        ignore_index=True,
+    )
+
+    comparison = comparison[
+        [
+            "model_id",
+            "mae",
+            "mse",
+            "rmse",
+            "bias",
+        ]
+    ]
+
+    comparison = comparison.sort_values(
+        by="mae"
+    ).reset_index(drop=True)
     
 
