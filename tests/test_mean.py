@@ -3,6 +3,7 @@
 import pandas as pd
 import numpy as np
 import pytest 
+import joblib 
 
 from ts_forecasting_lab.models.base import (
     BaseForecaster,
@@ -240,7 +241,7 @@ def test_predict_before_fit():
         model.predict(horizon=3)
 
 
-# Model persistence tests (save/load) and interface tests.
+# Model interface tests.
 #*********************************************************
 
 def test_model_inherits_base_forecaster():
@@ -297,4 +298,20 @@ def test_model_information():
     assert info["supports_probabilistic_forecast"] is False, (
         "get_model_info() should indicate that the model does not support probabilistic forecasts."
     )
+
+
+# Model persistence tests.
+#*********************************************************
+
+def test_model_save(sample_data, tmp_path):
+    """Test that the model can be saved to disk."""
+
+    model = MeanForecaster()
+    model.fit(sample_data)
+
+    model_path = tmp_path / "mean_model.joblib"
+
+    model.save(model_path)
+
+    assert model_path.is_file(), "Model file should exist after saving."
 
