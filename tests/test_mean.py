@@ -211,3 +211,23 @@ def test_refitting_updates_mean():
     assert result.predictions["yhat"].tolist() == pytest.approx(
         [20.0, 20.0, 20.0]
     ), "Forecasted values should reflect the updated mean after refitting."
+
+
+
+def test_fit_does_not_modify_input(sample_data):
+    """Test that the fit method does not modify the input data."""
+
+    original_data = sample_data.copy()
+
+    model = MeanForecaster()
+    model.fit(sample_data)
+
+    pd.testing.assert_frame_equal(
+        sample_data,
+        original_data,
+        check_dtype=True,
+        check_index_type=True,
+        check_column_type=True,
+        check_frame_type=True,
+        obj="Input data should not be modified by fit() method."
+    )
