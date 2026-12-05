@@ -20,4 +20,27 @@ from ts_forecasting_lab.evaluation.runner import (
 )
 
 
+def main() -> None:
+
+    # 1. Create a common dataset
+
+    data = pd.DataFrame(
+        {
+            "date": pd.date_range(
+                "2026-01-01",
+                periods=20,
+                freq="D",
+            ), 
+            "sales": list(range(20)),
+        }
+    )
+
+    dataset = ForecastDataset(
+        data=data,
+        timestamp_col="date",
+        target_col="sales",
+        frequency="D"
+    )
+
+    
 
