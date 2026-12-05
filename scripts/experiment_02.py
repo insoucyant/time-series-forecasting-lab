@@ -122,5 +122,28 @@ def main() -> None:
     comparison = comparison.sort_values(
         by="mae"
     ).reset_index(drop=True)
+
+    # 7. Display forecast observations.
+
+    print("\nCombined forecast observations:")
+
+    print(
+        combined_forecasts[
+            [
+                "model_id",
+                "fold_id",
+                "target_timestamp",
+                "horizon",
+                "y_true",
+                "y_pred",
+            ]
+        ].to_string(index=False)
+    )
+
+    print(
+        "\nTotal forecast observations:",
+        len(combined_forecasts),
+    )
+
     
 
