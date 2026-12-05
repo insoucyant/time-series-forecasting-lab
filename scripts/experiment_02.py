@@ -77,7 +77,7 @@ def main() -> None:
 
         print(f"\nRunning model: {model_id}")
 
-        run_id = uuid4.hex
+        run_id = uuid4().hex
 
         forecasts = run_backtest(
             dataset=dataset,
@@ -155,5 +155,10 @@ def main() -> None:
             float_format= lambda value: f"{value:.4f}"
         )
     )
+
+
+# Script Entry Point
+if __name__ == "__main__":
+    main()
 
 
