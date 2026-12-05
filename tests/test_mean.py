@@ -262,3 +262,18 @@ def test_forecast_result_type(sample_data):
     assert isinstance(result, ForecastResult), (
         "predict() should return an instance of ForecastResult."
     )
+
+def test_forecast_metadata(sample_data):
+    """Test that the forecast metadata contains the correct training mean."""
+
+    model = MeanForecaster()
+    model.fit(sample_data)
+    model.predict(horizon=3)
+
+    assert result.model_name == "mean", (
+        "Forecast metadata should contain the correct model name."
+    )
+    
+    assert model.mean_ == pytest.approx(4.5), (
+        "Forecast metadata should contain the correct training mean."
+    )
