@@ -61,5 +61,32 @@ def main() -> None:
         "mean": MeanForecaster,
     }
 
-    
+    # MeanForecaster: Class that can be called to create an instance
+    # MeanForecaster(): An existing model instance
+    # lambda: MeanForecaster(): Function that creates a new model instance. 
+
+    # 4. Execute the Backtetsing experiments. Run and evaluate each model.
+
+    forecast_frames = []
+    evaluation_frames = []
+
+    for model_id, model_factory in model_factories.items():
+
+        print(f"\nRunning model: {model_id}")
+
+        run_id = uuid4.hex
+
+        forecasts = run_backtest(
+            dataset=dataset,
+            config=config,
+            model_factory=model_factory
+            run_id=run_id, 
+        )
+
+        evaluation = evaluate_forecasts(forecasts)
+
+        forecast_frames.append(forecasts)
+        overall_metrics = evaluation.overall.copy()
+        overall_metrics["model_id"] = model_id
+        evaluation_frames.append(overall_metrics)
 
