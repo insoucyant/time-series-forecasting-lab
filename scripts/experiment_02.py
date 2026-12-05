@@ -42,5 +42,13 @@ def main() -> None:
         frequency="D"
     )
 
-    
+    # 2. Define a common backtesting protocol
+
+    config = BacktestConfig(
+        strategy="expanding",
+        initial_train_size=10,
+        horizon=3,
+        step=3,
+        gap=0,
+    )
 
