@@ -382,4 +382,16 @@ def test_forecast_after_loading(sample_data, tmp_path):
         "Loaded model's name should match the original model's name."
     )
 
-    
+
+def test_load_incompatible_object(tmp_path):
+    """Test that loading an incompatible object raises a TypeError."""
+
+    model_path = tmp_path / "incompatible_model.joblib"
+
+    joblib.dump({"value": 4.5}, model_path)
+
+    with pytest.raises(TypeError):
+        MeanForecaster.load(model_path)
+
+
+
