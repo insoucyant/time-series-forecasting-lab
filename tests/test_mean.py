@@ -133,4 +133,17 @@ def test_non_numeric_training_data():
     with pytest.raises(ValueError, match="numeric"):
         model.fit(data)
 
+@pytest.mark.parametrize(
+    "invalid_value", 
+    [np.nan, np.inf, -np.inf], 
+)
+def test_non_finite_training_data(invalid_value):
+    """Test that an error is raised if the training data contains non-finite values."""
+
+    data = pd.DataFrame({"y": [1, 2, invalid_value]})
+    model = MeanForecaster()
+
+    with pytest.raises(ValueError, match="finite"):
+        model.fit(data)
+
 
