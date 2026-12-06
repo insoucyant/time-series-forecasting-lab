@@ -164,3 +164,20 @@ def test_reject_multiple_runs_per_model():
         match="Multiple values found in run_id",
     ):
         validate_comparison_inputs(forecasts)
+
+# Test Duplicate Forecast Observations
+
+def test_rejects_duplicate_forecast_records():
+
+    forecasts = make_comparison_forecasts()
+
+    forecasts = pd.concat(
+        [forecasts, forecasts.iloc[[0]]],
+        ignore_index=True
+    )
+
+    with pytest.raises(
+        ValueError,
+        match="Duplicate forecast records",
+    ): 
+        validate_comparison_inputs(forecasts)
