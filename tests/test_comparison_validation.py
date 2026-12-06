@@ -263,7 +263,7 @@ def test_rejects_complex_values(column):
 
     with pytest.raises(
         ValueError,
-        match="must be rea numeric values", 
+        match="must be real numeric values", 
     ):
         validate_comparison_inputs(forecasts)
 
@@ -280,7 +280,7 @@ def test_rejects_missing_numeric_values(column):
 
     with pytest.raises(
         ValueError,
-        match=f"missing values in {column}"
+        match=f"missing values in {column}",
     ):
         validate_comparison_inputs(forecasts)
 
@@ -306,3 +306,20 @@ def test_rejects_infinite_values(column, value):
         match="must contain finite values"
     ):
         validate_comparison_inputs(forecasts)
+
+
+
+# Reject missing forecast observations
+
+def test_rejects_missing_forecast_observations():
+
+    forecasts = make_comparison_forecasts()
+
+    forecasts = forecasts.drop(index=5)
+
+    with pytest.raises(
+        ValueError,
+        match="Missing observations: 1", 
+    ):
+        validate_comparison_inputs(forecasts)
+

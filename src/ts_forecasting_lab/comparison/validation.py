@@ -92,7 +92,7 @@ def validate_comparison_inputs(
             if values.isna().any():
                 raise ValueError(
                     f"Model {model_id}: "
-                    f"Missing values in {column}."
+                    f"missing values in {column}."
                 )
 
             if not np.isfinite(
