@@ -193,7 +193,7 @@ def test_rejects_duplicate_forecast_records():
     "status",
     ["failed", "pending", "", None],
 )
-def test_rejects_unsuccessful_status(solumn, status):
+def test_rejects_unsuccessful_status(column, status):
 
     forecasts = make_comparison_forecasts()
 
@@ -205,4 +205,25 @@ def test_rejects_unsuccessful_status(solumn, status):
     ):
         validate_comparison_inputs(forecasts)
 
-    
+
+# Test nonnumeric actuals and predictions
+
+@pytest.mark.parametrize(
+    "column",
+    ["y_true", "y_pred"],
+)
+def test_rejects_non_numeric_values(column):
+
+    forecasts = make_comparison_forecasts()
+
+    forecasts[column] = forecasts[column].astype(
+        object
+    )
+
+    forecasts.loc[0, column] = "invalid"
+
+    with pytest.raises(
+        ValueError,
+        match="must be real numeric values", 
+    ): 
+        validate_comparison_inputs(forecasts)
