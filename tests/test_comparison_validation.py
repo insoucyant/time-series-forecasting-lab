@@ -48,3 +48,13 @@ def make_comparison_forecasts() -> pd.DataFrame:
             )
 
     return pd.DataFrame(records)
+
+# Test: Accept valid comparison inputs
+
+def test_valid_comparison_inputs():
+
+    forecasts = make_comparison_forecasts()
+
+    result = validate_comparison_inputs(forecasts)
+
+    assert result is None 
