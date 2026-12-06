@@ -283,3 +283,26 @@ def test_rejects_missing_numeric_values(column):
         match=f"missing values in {column}"
     ):
         validate_comparison_inputs(forecasts)
+
+
+# test infinite values
+
+@pytest.mark.parametrize(
+    "column",
+    ["y_true", "y_pred"]
+)
+@pytest.mark.parametrize(
+    "value",
+    [np.inf, -np.inf]
+)
+def test_rejects_infinite_values(column, value):
+
+    forecasts = make_comparison_forecasts()
+
+    forecasts.loc[0, column] = value
+
+    with pytest.raises(
+        ValueError,
+        match="must contain finite values"
+    ):
+        validate_comparison_inputs(forecasts)
