@@ -429,3 +429,29 @@ def test_accepts_different_row_order():
     assert validate_comparison_inputs(
         shuffled
     ) is None
+
+
+# Accept three or more models:
+
+def test_accepts_multiple_models():
+
+    forecasts = make_comparison_forecasts()
+
+    third_model = forecasts.loc[
+        forecasts["model_id"] == "mean"
+    ].copy()
+
+    third_model["model_id"] = "third_model"
+    third_model["run_id"] = "run_03"
+    third_model["y_pred"] = 8.0
+
+    combined= pd.concat(
+        [forecasts, third_model],
+        ignore_index=True,
+    )
+
+    assert combined["model_id"].nunique() == 3
+
+    assert validate_comparison_inputs(
+        combined
+    ) is None

@@ -132,7 +132,7 @@ def validate_comparison_inputs(
 
             raise ValueError(
                 f"Model {model_id} has different forecast "
-                f"Observations from model {reference_model_id}. "
+                f"observations from model {reference_model_id}. "
                 f"Missing observations: {len(missing)}. "
                 f"Extra observations: {len(extra)}."
             )
