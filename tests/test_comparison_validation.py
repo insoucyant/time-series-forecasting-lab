@@ -245,3 +245,25 @@ def test_rejects_boolean_values(column):
         match="must be real numeric values",
     ):
         validate_comparison_inputs(forecasts)
+
+
+# test complex numbers
+
+@pytest.mark.parametrize(
+    "column",
+    ["y_true","y_pred"],
+)
+def test_rejects_complex_values(column):
+
+    forecasts = make_comparison_forecasts()
+
+    forecasts[column] = forecasts[column].astype(
+        complex
+    )
+
+    with pytest.raises(
+        ValueError,
+        match="must be rea numeric values", 
+    ):
+        validate_comparison_inputs(forecasts)
+
