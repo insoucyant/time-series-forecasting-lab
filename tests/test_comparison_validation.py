@@ -117,3 +117,17 @@ def test_rejects_missing_required_column(column):
         match="Missing required columns",
     ):
         validate_comparison_inputs(forecasts)
+
+
+# Reject a single model comparison
+def test_rejects_missing_model_id():
+
+    forecasts = make_comparison_forecasts()
+
+    forecasts.loc[0, "model_id"] = None
+
+    with pytest.raises(
+        ValueError, 
+        match="Missing values in model_id",
+    ):
+        validate_comparison_inputs(forecasts)
