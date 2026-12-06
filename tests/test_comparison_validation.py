@@ -484,3 +484,13 @@ def test_rejects_inconsistent_third_model():
         validate_comparison_inputs(combined)
 
 
+def test_comparison_does_not_mutate_input():
+
+    forecasts = make_comparison_forecasts()
+    before = forecasts.copy(deep=True)
+    validate_comparison_inputs(forecasts)
+
+    pd.testing.assert_frame_equal(
+        forecasts,
+        before,
+    )
