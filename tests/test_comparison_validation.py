@@ -236,9 +236,9 @@ def test_rejects_non_numeric_values(column):
 )
 def test_rejects_boolean_values(column):
 
-    forecast = make_comparison_forecasts()
+    forecasts = make_comparison_forecasts()
 
-    forecast[column] = True
+    forecasts[column] = True
 
     with pytest.raises(
         ValueError,
@@ -267,3 +267,19 @@ def test_rejects_complex_values(column):
     ):
         validate_comparison_inputs(forecasts)
 
+# Test missing actual and predictions
+@pytest.mark.parametrize(
+    "column",
+    ["y_true", "y_pred"],
+)
+def test_rejects_missing_numeric_values(column):
+
+    forecasts = make_comparison_forecasts()
+
+    forecasts.loc[0, column] = np.nan
+
+    with pytest.raises(
+        ValueError,
+        match=f"missing values in {column}"
+    ):
+        validate_comparison_inputs(forecasts)
