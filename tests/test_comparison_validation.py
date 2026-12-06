@@ -413,3 +413,19 @@ def test_accepts_different_predictions():
     assert validate_comparison_inputs(
         forecasts
     ) is None 
+
+
+# Accept different row ordering 
+
+def test_accepts_different_row_order():
+
+    forecasts = make_comparison_forecasts()
+
+    shuffled = forecasts.sample(
+        frac=1,
+        random_state=42,
+    ).reset_index(drop=True)
+
+    assert validate_comparison_inputs(
+        shuffled
+    ) is None
