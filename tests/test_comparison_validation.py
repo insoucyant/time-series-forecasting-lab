@@ -181,3 +181,28 @@ def test_rejects_duplicate_forecast_records():
         match="Duplicate forecast records",
     ): 
         validate_comparison_inputs(forecasts)
+
+
+# Test unsuccessful fit and prediction statuses
+
+@pytest.mark.parametrize(
+    "column",
+    ["fit_status", "predict_status"],
+)
+@pytest.mark.parametrize(
+    "status",
+    ["failed", "pending", "", None],
+)
+def test_rejects_unsuccessful_status(solumn, status):
+
+    forecasts = make_comparison_forecasts()
+
+    forecasts.loc[0, column] = status 
+
+    with pytest.raises(
+        ValueError,
+        match=f"unsuccessful {column}",
+    ):
+        validate_comparison_inputs(forecasts)
+
+    
