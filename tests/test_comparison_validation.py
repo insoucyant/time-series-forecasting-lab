@@ -148,3 +148,19 @@ def test_rejects_missing_model_id():
         match="Missing values in model_id",
     ):
         validate_comparison_inputs(forecasts)
+
+
+# Individual model run validation 
+
+# Test multiple runs of the same model
+def test_reject_multiple_runs_per_model():
+
+    forecasts = make_comparison_forecasts()
+
+    forecasts.loc[0, "run_id"] = "run_03"
+
+    with pytest.raises(
+        ValueError,
+        match="Multiple values found in run_id",
+    ):
+        validate_comparison_inputs(forecasts)
