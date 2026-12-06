@@ -120,6 +120,23 @@ def test_rejects_missing_required_column(column):
 
 
 # Reject a single model comparison
+def test_rejects_single_model():
+
+    forecasts = make_comparison_forecasts()
+
+    forecasts = forecasts.loc[
+        forecasts["model_id"] == "mean"
+    ].copy()
+
+    with pytest.raises(
+        ValueError,
+        match="at least two distinct models",
+    ):
+        validate_comparison_inputs(forecasts)
+
+
+
+# Reject missing model identifiers
 def test_rejects_missing_model_id():
 
     forecasts = make_comparison_forecasts()
