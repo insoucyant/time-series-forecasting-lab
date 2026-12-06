@@ -227,3 +227,21 @@ def test_rejects_non_numeric_values(column):
         match="must be real numeric values", 
     ): 
         validate_comparison_inputs(forecasts)
+
+# 5. Test Boolean Values
+
+@pytest.mark.parametrize(
+    "column",
+    ["y_true", "y_pred"]
+)
+def test_rejects_boolean_values(column):
+
+    forecast = make_comparison_forecasts()
+
+    forecast[column] = True
+
+    with pytest.raises(
+        ValueError,
+        match="must be real numeric values",
+    ):
+        validate_comparison_inputs(forecasts)
