@@ -82,7 +82,7 @@ def validate_comparison_inputs(
             if (
                 not pd.api.types.is_numeric_dtype(values)
                 or pd.api.types.is_bool_dtype(values)
-                or pd.api.type.is_complex_dtype(values)
+                or pd.api.types.is_complex_dtype(values)
             ):
                 raise ValueError(
                     f"Model {model_id}: "
