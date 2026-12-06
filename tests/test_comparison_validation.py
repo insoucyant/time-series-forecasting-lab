@@ -86,3 +86,34 @@ def test_reject_empty_forecasts():
         match="empty forecasts",
     ):
         validate_comparison_inputs(forecasts)
+
+
+# Reject missing required columns
+
+@pytest.mark.parametrize(
+    "column",
+    [
+        "run_id",
+        "model_id",
+        "series_id",
+        "fold_id",
+        "forecast_origin",
+        "target_timestamp",
+        "horizon",
+        "y_true",
+        "y_pred",
+        "fit_status",
+        "predict_status", 
+    ],
+)
+def test_rejects_missing_required_column(column):
+
+    forecasts = make_comparison_forecasts()
+
+    forecasts = forecasts.drop(columns=[column])
+
+    with pytest.raises(
+        ValueError,
+        match="Missing required columns",
+    ):
+        validate_comparison_inputs(forecasts)
