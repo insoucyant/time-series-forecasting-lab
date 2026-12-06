@@ -323,3 +323,29 @@ def test_rejects_missing_forecast_observations():
     ):
         validate_comparison_inputs(forecasts)
 
+
+
+# Reject extra forecast observations
+
+def test_rejects_extra_forecast_observations():
+
+    forecasts = make_comparison_forecasts()
+
+    extra = forecasts.iloc[[5]].copy()
+
+    extra["horizon"] = 4
+
+    extra["target_timestamp"] = pd.Timestamp(
+        "2026-01-14"
+    )
+
+    forecasts = pd.concat(
+        [forecasts, extra],
+        ignore_index=True
+    )
+
+    with pytest.raises(
+        ValueError,
+        match="Extra observations: 1"
+    ):
+        validate_comparison_inputs(forecasts)
