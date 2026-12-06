@@ -382,3 +382,18 @@ def test_rejects_mismatched_observation_keys(
         match="different forecast observations",
     ):
         validate_comparison_inputs(forecasts)
+
+
+# reject inconsistent ground-truth values
+
+def test_rejects_inconsistent_actual_values():
+
+    forecasts = make_comparison_forecasts()
+
+    forecasts.loc[5, "y_true"] = 99.0
+
+    with pytest.raises(
+        ValueError,
+        match="inconsistent actual values",
+    ):
+        validate_comparison_inputs(forecasts)
