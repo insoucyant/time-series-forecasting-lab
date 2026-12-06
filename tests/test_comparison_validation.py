@@ -455,3 +455,32 @@ def test_accepts_multiple_models():
     assert validate_comparison_inputs(
         combined
     ) is None
+
+
+# Reject an invalid third model
+
+def test_rejects_inconsistent_third_model():
+
+    forecasts = make_comparison_forecasts()
+
+    third_model = forecasts.loc[
+        forecasts["model_id"] == "mean"
+    ].copy()
+
+    third_model["run_id"] = "run_03"
+    third_model["model_id"] = "third_model"
+
+    third_model["y_true"] = 99.0
+
+    combined = pd.concat(
+        [forecasts, third_model],
+        ignore_index=True,
+    )
+
+    with pytest.raises(
+        ValueError,
+        match="inconsistent actual values",
+    ):
+        validate_comparison_inputs(combined)
+
+
