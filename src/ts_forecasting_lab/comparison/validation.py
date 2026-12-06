@@ -22,3 +22,35 @@ REQUIRED_COLUMNS = [
     "fit_status",
     "predict_status",
 ]
+
+def validate_comparison_inputs(
+        forecasts: pd.DataFrame,
+) -> None:
+    """Validate forecast records for strict model comparison."""
+
+    if not isinstance(forecasts, pd.DataFrame):
+        raise TypeError(
+            "Forecasts must be pandas DataFrame."
+        )
+
+    if forecasts.empty:
+        raise ValueError(
+            "Cannot compare empty forecasts."
+        )
+
+    missing = set(REQUIRED_COLUMNS) - set(forecasts.columns)
+
+    if missing:
+        raise ValueError(
+            f"Missing required columns: {sorted(missing)}"
+        )
+
+    if forecasts["model_id"].isna().any():
+        raise ValueError(
+            "Missing values in model_id."
+        )
+
+    if forecasts["model_id"].nunique() < 2:
+        raise ValueError(
+            "Comparison requires at least two distinct models."
+        )
