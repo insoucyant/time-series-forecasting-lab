@@ -134,7 +134,7 @@ def validate_comparison_inputs(
                 f"Model {model_id} has different forecast "
                 f"Observations from model {reference_model_id}. "
                 f"Missing observations: {len(missing)}. "
-                f"Extra observations: {len{extra}}."
+                f"Extra observations: {len(extra)}."
             )
 
         assert reference_actuals is not None
