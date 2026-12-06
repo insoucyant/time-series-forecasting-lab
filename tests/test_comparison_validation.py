@@ -349,3 +349,36 @@ def test_rejects_extra_forecast_observations():
         match="Extra observations: 1"
     ):
         validate_comparison_inputs(forecasts)
+
+
+# Reject mismatched observation keys
+
+@pytest.mark.parametrize(
+    "column, value",
+    [
+        ("series_id", "series_02"),
+        ("fold_id", 2),
+        (
+            "forecast_origin",
+            pd.Timestamp("2026-01-09"),
+        ),
+        (
+            "target_timestamp",
+            pd.Timestamp("2026-01-15"),
+        ),
+        ("horizon", 4),
+    ],
+)
+def test_rejects_mismatched_observation_keys(
+    column,
+    value, 
+):
+    forecasts = make_comparison_forecasts()
+
+    forecasts.loc[5, column] = value
+
+    with pytest.raises(
+        ValueError,
+        match="different forecast observations",
+    ):
+        validate_comparison_inputs(forecasts)
