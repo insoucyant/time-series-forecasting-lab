@@ -60,9 +60,9 @@ def test_valid_comparison_inputs():
     assert result is None 
 
 # Reject incorrect input types
-
+# This single parametrized function generates five independent tests.
 @pytest.mark.parametrize(
-    "invalid_input":
+    "invalid_input",
     [None, [], {}, "forecasts", 123],
 )
 def test_rejects_invalid_input_type(invalid_input):
@@ -72,3 +72,17 @@ def test_rejects_invalid_input_type(invalid_input):
         match="pandas DataFrame",
     ): 
         validate_comparison_inputs(invalid_input)
+
+
+# Test to reject empty forecasts
+def test_reject_empty_forecasts():
+
+    forecasts = make_comparison_forecasts()
+
+    forecasts = forecasts.iloc[0:0]
+
+    with pytest.raises(
+        ValueError,
+        match="empty forecasts",
+    ):
+        validate_comparison_inputs(forecasts)
