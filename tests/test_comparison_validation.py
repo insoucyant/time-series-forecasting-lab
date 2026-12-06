@@ -397,3 +397,19 @@ def test_rejects_inconsistent_actual_values():
         match="inconsistent actual values",
     ):
         validate_comparison_inputs(forecasts)
+
+
+# Accept different predictions
+
+def test_accepts_different_predictions():
+
+    forecasts = make_comparison_forecasts()
+
+    forecasts.loc[
+        forecasts["model_id"] == "mean",
+        "y_pred",
+    ] = -100.0
+
+    assert validate_comparison_inputs(
+        forecasts
+    ) is None 
