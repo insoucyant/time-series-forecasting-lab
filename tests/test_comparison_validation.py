@@ -58,3 +58,17 @@ def test_valid_comparison_inputs():
     result = validate_comparison_inputs(forecasts)
 
     assert result is None 
+
+# Reject incorrect input types
+
+@pytest.mark.parametrize(
+    "invalid_input":
+    [None, [], {}, "forecasts", 123],
+)
+def test_rejects_invalid_input_type(invalid_input):
+
+    with pytest.raises(
+        TypeError,
+        match="pandas DataFrame",
+    ): 
+        validate_comparison_inputs(invalid_input)
