@@ -530,7 +530,7 @@ def test_accepts_actual_backtesting_outputs():
     dataset = ForecastDataset(
         data=data,
         timestamp_col="date",
-        target_col="Sales",
+        target_col="sales",
         frequency="D",
     )
 
