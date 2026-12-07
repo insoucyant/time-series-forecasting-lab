@@ -1,0 +1,49 @@
+"""Tests for observation-level forecast alignment."""
+
+import numpy as np
+import pandas as pd
+import pytest 
+
+from ts_forecasting_lab.comparison.alignment import (
+    align_forecasts,
+)
+
+from ts_forecasting_lab.comparison.validation import (
+    MATCHING_COLUMNS,
+)
+
+
+# Create the test data.
+
+def make_alignment_forecasts() -> pd.DataFrame:
+
+    records = []
+
+    for model_id, run_id, predictions in [
+        ("seasonal_naive", "run_01", [9.0, 9.0, 9.0]),
+        ("mean", "run_02", [4.5, 4.5, 4.5]),
+    ]:
+        for horizon, (actual, predictions) in enumerate(
+            zip([10.0, 11.0, 12.0], predictions),
+            start=1,
+        ):
+
+            records.append({
+                "run_id": run_id,
+                "model_id": model_id,
+                "series_id": "series_01",
+                "fold_id": 1,
+                "forecast_origin": pd.Timestamp(
+                    "2026-01-10"
+                ),
+                "target_timestamp": pd.Timestamp(
+                    "2026-01-10"
+                ) + pd.Timedelta(days=horizon),
+                "horizon": horizon,
+                "y_true": actual,
+                "y_pred": prediction,
+                "fit_status": "success",
+                "predict_status": "success",
+            })
+
+    return pd.DataFrame(records)
