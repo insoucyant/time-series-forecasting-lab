@@ -14,7 +14,8 @@ from ts_forecasting_lab.comparison.validation import (
 
 
 # Create the test data.
-
+# We are using a small dataset for which we know the exact expercted output.
+# If several test modules require this same fixture, we can centralize it in conftest.py
 def make_alignment_forecasts() -> pd.DataFrame:
 
     records = []
@@ -47,3 +48,14 @@ def make_alignment_forecasts() -> pd.DataFrame:
             })
 
     return pd.DataFrame(records)
+
+
+# Test Category: Output structure and numerical correctness
+
+# Test the return type
+
+def test_alignment_returns_dataframe():
+
+    forecasts = make_alignment_forecasts()
+    aligned = align_forecasts(forecasts)
+    assert isinstance(aligned, pd.DataFrame)
