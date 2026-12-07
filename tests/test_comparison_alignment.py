@@ -281,3 +281,28 @@ def test_alignment_does_not_mutate_input():
         forecasts,
         before,
     )
+
+
+# Test row order invariance
+def test_alignment_is_row_order_invariant():
+
+    forecasts = make_alignment_forecasts()
+
+    shuffled = forecasts.sample(
+        frac=1,
+        random_state=42,
+    ).reset_index(drop=True)
+
+    original_aligned = align_forecasts(
+        forecasts
+    )
+
+    shuffled_aligned = align_forecasts(
+        shuffled
+    )
+
+    pd.testing.assert_frame_equal(
+        original_aligned,
+        shuffled_aligned
+    )
+
