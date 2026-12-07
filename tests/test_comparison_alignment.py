@@ -332,3 +332,41 @@ def test_alignment_supports_multipe_models():
         aligned["y_pred__third_model"].to_numpy(),
         np.array([8.0, 9.0, 10.0]),
     )
+
+
+# Test Alignment across many folds
+def test_alignment_supports_multiple_folds():
+
+    forecasts = make_alignment_forecasts()
+
+    second_fold = forecasts.copy()
+    second_fold["fold_id"] = 2
+    second_fold["forecast_origin"] += pd.Timedelta(
+        days=3
+    )
+    second_fold["target_timestamp"] += pd.Timedelta(
+        days=3
+    )
+    second_fold["y_pred"] += 3.0
+    second_fold["y_true"] += 3.0
+
+    combined = pd.concat(
+        [forecasts, second_fold],
+        ignore_index=True,
+    )
+
+    aligned = align_forecasts(combined)
+
+    assert aligned.shape == (6, 8)
+
+    assert aligned["fold_id"].to_list() == [
+        1, 1, 1, 2, 2, 2
+    ]
+
+    np.testing.assert_array_equal(
+        aligned["y_true"].to_numpy(),
+        np.array([
+            10.0, 11.0, 12.0,
+            13.0, 14.0, 15.0,
+        ]),
+    )
