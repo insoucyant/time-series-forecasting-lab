@@ -370,3 +370,34 @@ def test_alignment_supports_multiple_folds():
             13.0, 14.0, 15.0,
         ]),
     )
+
+
+# Test alignmnet across multiple time series
+def test_alignment_supports_multiple_series():
+
+    forecasts = make_alignment_forecasts()
+
+    second_series = forecasts.copy()
+    second_series["series_id"] = "series_02"
+    second_series["y_true"] += 100.0
+    second_series["y_pred"] += 100.0
+
+    combined = pd.concat(
+        [forecasts, second_series],
+        ignore_index= True,
+    )
+
+    aligned = align_forecasts(combined)
+
+    assert aligned["series_id"].tolist() == (
+        ["series_01"] * 3
+        + ["series_02"] * 3   
+    )
+
+    np.testing.assert_array_equal(
+        aligned["y_true"].to_numpy(),
+        np.array([
+            10.0, 11.0, 12.0,
+            110.0, 111.0, 112.0,
+        ]),
+    )
