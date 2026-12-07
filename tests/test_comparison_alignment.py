@@ -215,8 +215,21 @@ def test_alignment_rejects_single_model():
 
     with pytest.raises(
         ValueError,
-        match="at least two distinct model"
+        match="at least two distinct model",
     ):
         align_forecasts(forecasts)
 
+
+# Reject mismatched observations
+
+def test_alignment_rejects_missing_observations():
+
+    forecasts = align_forecasts()
+    forecasts = forecasts.drop(index=5)
+
+    with pytest.raises(
+        ValueError,
+        match="different forecast observations",
+    ):
+        align_forecasts(forecasts)
 
