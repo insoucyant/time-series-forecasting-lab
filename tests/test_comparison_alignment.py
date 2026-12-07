@@ -248,3 +248,21 @@ def test_alignment_rejects_inconsistent_actuals():
         align_forecasts(forecasts)
 
 
+# Reject duplicate forecast records
+
+def test_alignment_rejects_duplicate_forecasts():
+
+    forecasts = align_forecasts()
+
+    forecasts = pd.concat(
+        [forecasts, forecasts.iloc[[0]]],
+        ignore_index=True,
+    )
+
+    with pytest.raises(
+        ValueError,
+        match="Duplicate forecast records",
+    ):
+        align_forecasts(forecasts)
+
+
