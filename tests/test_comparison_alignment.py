@@ -12,6 +12,26 @@ from ts_forecasting_lab.comparison.validation import (
     MATCHING_COLUMNS,
 )
 
+from ts_forecasting_lab.data.dataset import (
+    ForecastDataset,
+)
+
+from ts_forecasting_lab.backtesting.splitter import (
+    BacktestConfig,
+)
+
+from ts_forecasting_lab.backtesting.runner import (
+    run_backtest,
+)
+
+from ts_forecasting_lab.models.statistical.naive import (
+    SeasonalNaiveForecaster,
+)
+
+from ts_forecasting_lab.models.statistical.mean import (
+    MeanForecaster,
+)
+
 
 # Create the test data.
 # We are using a small dataset for which we know the exact expercted output.
@@ -434,5 +454,89 @@ def test_alignment_preserves_overlapping_windows():
 
 
 
+# Category - Backtesting Integration
 
+def test_alignment_with_actual_backtesting_outputs():
+
+    data = pd.DataFrame(
+        {
+            "date": pd.date_range(
+                "2026-01-01",
+                periods=20,
+                freq="D",
+            ),
+            "sales": list(range(20))
+        }
+    )
+
+    dataset = ForecastDataset(
+        data=data,
+        timestamp_col="date",
+        target_col="sales",
+        frequency="D",
+    )
+
+    config = BacktestConfig(
+        strategy="expanding",
+        initial_train_size=10,
+        horizon=3,
+        step=3,
+        gap=0,
+    )
+
+    naive_forecasts = run_backtest(
+        dataset=dataset,
+        config=config, 
+        model_factory=lambda: SeasonalNaiveForecaster(
+            season_length=1
+        ),
+        run_id="naive_run",
+    )
+
+    mean_forecasts = run_backtest(
+        dataset=dataset,
+        config=config,
+        model_factory=MeanForecaster,
+        run_id="mean_run",
+    )
+
+    combined = pd.concat(
+        [naive_forecasts, mean_forecasts],
+        ignore_index=True,
+    )
+
+    aligned = align_forecasts(combined)
+
+    assert combined.shape == (18, 11)
+
+    assert aligned.shape == (9, 8)
+
+    assert not aligned.isna().any().any()
+
+    np.testing.assert_array_equal(
+        aligned["y_true"].to_numpy(),
+        np.array([
+            10, 11, 12,
+            13, 14, 15,
+            16, 17, 18,
+        ]),
+    )
+
+    np.testing.assert_array_equal(
+        aligned["y_pred__seasonal_naive"].to_numpy(),
+        np.array([
+            9.0, 9.0, 9.0,
+            12.0, 12.0, 12.0,
+            15.0, 15.0, 15.0,
+        ]),
+    )
+
+    np.testing.assert_array_equal(
+        aligned["y_pred__mean"].to_numpy(),
+        np.array([
+            4.5, 4.5, 4.5,
+            6.0, 6.0, 6.0,
+            7.5, 7.5, 7.5,
+        ]),
+    )
 
