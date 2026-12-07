@@ -204,3 +204,19 @@ def test_alignment_rejects_empty_forecasts():
     ):
         align_forecasts(forecasts)
 
+# Reject single model inputs
+
+def test_alignment_rejects_single_model():
+
+    forecasts = align_forecasts()
+
+    filt = forecasts["model_id"] == "mean"
+    forecasts = forecasts.loc[filt].copy()
+
+    with pytest.raises(
+        ValueError,
+        match="at least two distinct model"
+    ):
+        align_forecasts(forecasts)
+
+
