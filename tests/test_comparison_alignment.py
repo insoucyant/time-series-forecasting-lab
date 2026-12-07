@@ -401,3 +401,38 @@ def test_alignment_supports_multiple_series():
             110.0, 111.0, 112.0,
         ]),
     )
+
+
+# test overlapping forecast windows
+def test_alignment_preserves_overlapping_windows():
+
+    forecasts = make_alignment_forecasts()
+    second_fold = forecasts.copy()
+    second_fold["fold_id"] = 2
+    second_fold["forecast_origin"] += pd.Timedelta(
+        days=1
+    )
+    second_fold["target_timestamp"] += pd.Timedelta(
+        days=1
+    )
+    second_fold["y_true"] += 1.0
+    second_fold["y_pred"] += 1.0
+
+    combined = pd.concat(
+        [forecasts, second_fold],
+        ignore_index=True,
+    )
+    aligned = align_forecasts(combined)
+
+    assert len(aligned) == 6
+
+    assert aligned["target_timestamp"].nunique() == 4
+
+    assert not aligned.duplicated(
+        subset=MATCHING_COLUMNS
+    ).any()
+
+
+
+
+
