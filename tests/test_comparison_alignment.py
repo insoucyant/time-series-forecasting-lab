@@ -233,3 +233,18 @@ def test_alignment_rejects_missing_observations():
     ):
         align_forecasts(forecasts)
 
+
+# Reject incosistent ground truth
+
+def test_alignment_rejects_inconsistent_actuals():
+
+    forecasts = align_forecasts()
+    forecasts.loc[5, "y_true"] = 99.0
+
+    with pytest.raises(
+        ValueError,
+        match="inconsistent actual values",
+    ):
+        align_forecasts(forecasts)
+
+
