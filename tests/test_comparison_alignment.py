@@ -70,7 +70,7 @@ def test_alignment_output_shape():
     assert aligned.shape == (3, 8)
 
 
-# Test the exact output columns
+# Test the exact output columns. We are testing both column names and column ordering. This is important because downstream components depend on a predictable output schema.
 
 def test_alignment_output_columns():
 
@@ -85,3 +85,26 @@ def test_alignment_output_columns():
     ]
 
     assert aligned.columns.tolist() == expected_column
+
+# Test Prediction Preservations
+
+@pytest.mark.parametrize(
+    "model_id","expected",
+    [
+        ("seasonal_naive", [9.0, 9.0, 9.0]),
+        ("mean", [4.5, 4.5, 4.5]),
+    ],
+)
+def test_alignment_preserves_predictions(
+    model_id,
+    expected,
+):
+    forecasts = make_alignment_forecasts()
+    aligned = align_forecasts(forecasts)
+
+    np.testing.assert_array_equal(
+        aligned[f"y_pred_{model_id}"].to_numpy(),
+        np.array(expected),
+    )
+
+    
