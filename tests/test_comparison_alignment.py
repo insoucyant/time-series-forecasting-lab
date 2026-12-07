@@ -107,4 +107,25 @@ def test_alignment_preserves_predictions(
         np.array(expected),
     )
 
-    
+
+
+# Test Observation key preservation
+
+def test_alignment_preserves_observation_keys():
+
+    forecasts = make_alignment_forecasts()
+    aligned = align_forecasts(forecasts)
+
+    expected = (
+        forecasts[MATCHING_COLUMNS]
+        .drop_duplicates()
+        .sort_values(MATCHING_COLUMNS)
+        .reset_index(drop=True)
+    )
+
+    pd.testing.assert_frame_equal(
+        aligned[MATCHING_COLUMNS],
+        expected
+    )
+
+
