@@ -186,3 +186,21 @@ def test_alignment_preserves_actual_values():
         aligned["y_true"].to_numpy(),
         np.array([10.0, 11.0, 12.0]),
     )
+
+
+# Category: Rejection of Invalid Inputs
+
+
+# Reject Empty forecasts
+def test_alignment_rejects_empty_forecasts():
+
+    forecasts = make_alignment_forecasts()
+
+    forecasts = forecasts.iloc[0:0]
+
+    with pytest.raises(
+        ValueError,
+        match="Cannot compare empty forecasts",
+    ):
+        align_forecasts(forecasts)
+
