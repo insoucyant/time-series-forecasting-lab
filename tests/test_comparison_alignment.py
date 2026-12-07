@@ -208,7 +208,7 @@ def test_alignment_rejects_empty_forecasts():
 
 def test_alignment_rejects_single_model():
 
-    forecasts = align_forecasts()
+    forecasts = make_alignment_forecasts()
 
     filt = forecasts["model_id"] == "mean"
     forecasts = forecasts.loc[filt].copy()
@@ -224,7 +224,7 @@ def test_alignment_rejects_single_model():
 
 def test_alignment_rejects_missing_observations():
 
-    forecasts = align_forecasts()
+    forecasts = make_alignment_forecasts()
     forecasts = forecasts.drop(index=5)
 
     with pytest.raises(
@@ -238,7 +238,7 @@ def test_alignment_rejects_missing_observations():
 
 def test_alignment_rejects_inconsistent_actuals():
 
-    forecasts = align_forecasts()
+    forecasts = make_alignment_forecasts()
     forecasts.loc[5, "y_true"] = 99.0
 
     with pytest.raises(
@@ -252,7 +252,7 @@ def test_alignment_rejects_inconsistent_actuals():
 
 def test_alignment_rejects_duplicate_forecasts():
 
-    forecasts = align_forecasts()
+    forecasts = make_alignment_forecasts()
 
     forecasts = pd.concat(
         [forecasts, forecasts.iloc[[0]]],
@@ -266,3 +266,18 @@ def test_alignment_rejects_duplicate_forecasts():
         align_forecasts(forecasts)
 
 
+
+
+# Category — Determinism, immutability and alignment across multiple models, folds and time series.
+
+# Test input immutability
+def test_alignment_does_not_mutate_input():
+
+    forecasts = make_alignment_forecasts()
+    before = forecasts.copy(deep=True)
+    align_forecasts(forecasts)
+
+    pd.testing.assert_frame_equal(
+        forecasts,
+        before,
+    )
