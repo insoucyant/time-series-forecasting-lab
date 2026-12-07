@@ -24,7 +24,7 @@ def make_alignment_forecasts() -> pd.DataFrame:
         ("seasonal_naive", "run_01", [9.0, 9.0, 9.0]),
         ("mean", "run_02", [4.5, 4.5, 4.5]),
     ]:
-        for horizon, (actual, predictions) in enumerate(
+        for horizon, (actual, prediction) in enumerate(
             zip([10.0, 11.0, 12.0], predictions),
             start=1,
         ):
@@ -70,3 +70,18 @@ def test_alignment_output_shape():
     assert aligned.shape == (3, 8)
 
 
+# Test the exact output columns
+
+def test_alignment_output_columns():
+
+    forecasts = make_alignment_forecasts()
+    aligned = align_forecasts(forecasts)
+
+    expected_column = [
+        *MATCHING_COLUMNS,
+        "y_true",
+        "y_pred_mean",
+        "y_pred_seasonal_naive",
+    ]
+
+    assert aligned.columns.tolist() == expected_column
