@@ -306,3 +306,29 @@ def test_alignment_is_row_order_invariant():
         shuffled_aligned
     )
 
+# Test alignment across three models
+
+def test_alignment_supports_multipe_models():
+
+    forecasts = make_alignment_forecasts()
+
+    filt = forecasts["model_id"] == "mean"
+    third_model = forecasts.loc[filt].copy()
+
+    third_model["model_id"] = "third_model"
+    third_model["run_id"] = "run_03"
+    third_model["y_pred"] = [8.0, 9.0, 10.0]
+
+    combined = pd.concat(
+        [forecasts, third_model],
+        ignore_index=True,
+    )
+
+    aligned = align_forecasts(combined)
+
+    assert aligned.shape == (3, 9)
+
+    np.testing.assert_array_equal(
+        aligned["y_pred__third_model"].to_numpy(),
+        np.array([8.0, 9.0, 10.0]),
+    )
