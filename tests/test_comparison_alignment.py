@@ -138,3 +138,36 @@ def test_alignment_has_unique_observations():
     assert not aligned.duplicated(
         subset=MATCHING_COLUMNS
     ).any()
+
+
+# Test the complete expected DataFrame
+# Most comprehensive test in the current category
+
+def test_alignment_exact_expected_output():
+
+    forecasts = make_alignment_forecasts()
+    aligned = align_forecasts(forecasts)
+
+    expected = pd.DataFrame(
+        {
+            "series_id": ["series_01"] * 3,
+            "fold_id": [1, 1, 1],
+            "forecast_origin":  [
+                pd.Timestamp("2026-01-10")
+            ] * 3,
+            "target_timestamp": pd.date_range(
+                "2026-01-11",
+                periods=3,
+                freq="D"
+            ),
+            "horizon": [1, 2, 3],
+            "y_true": [10.0, 11.0, 12.0],
+            "y_pred_mean": [4.5, 4.5, 4.5],
+            "y_pred_seasonal_naive": [9.0, 9.0, 9.0],
+        }
+    )
+
+    pd.testing.assert_frame_equal(
+        aligned,
+        expected,
+    )
