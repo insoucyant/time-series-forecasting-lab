@@ -514,3 +514,60 @@ def test_comparison_does_not_mutate_input():
         before,
     )
 
+
+
+def test_accepts_actual_backtesting_outputs():
+
+    data = pd.DataFrame({
+        "date": pd.date_range(
+            "2026-01-01",
+            periods=20,
+            freq="D",
+        ),
+        "sales": list(range(20)),
+    })
+
+    dataset = ForecastDataset(
+        data=data,
+        timestamp_col="date",
+        target_col="Sales",
+        frequency="D",
+    )
+
+    config = BacktestConfig(
+        strategy="expanding",
+        initial_train_size=10,
+        horizon=3,
+        step=3,
+        gap=0
+    )
+
+    naive_forecasts = run_backtest(
+        dataset=dataset,
+        config=config,
+        model_factory=lambda: SeasonalNaiveForecaster(
+            season_length=1
+        ),
+        run_id="naive_run",
+    )
+
+    mean_forecasts = run_backtest(
+        dataset=dataset,
+        config=config,
+        model_factory=MeanForecaster,
+        run_id="mean_run",
+    )
+
+    combined = pd.concat(
+        [naive_forecasts, mean_forecasts],
+        ignore_index=True,
+    )
+
+    assert len(combined) == 18
+
+    assert combined["model_id"].nunique() == 2
+
+    assert validate_comparison_inputs(
+        combined
+    ) is None
+
