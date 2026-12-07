@@ -59,3 +59,14 @@ def test_alignment_returns_dataframe():
     forecasts = make_alignment_forecasts()
     aligned = align_forecasts(forecasts)
     assert isinstance(aligned, pd.DataFrame)
+
+
+# Test the output Shape
+
+def test_alignment_output_shape():
+    forecasts = make_alignment_forecasts()
+    aligned = align_forecasts(forecasts)
+    assert forecasts.shape == (6, 11)
+    assert aligned.shape == (3, 8)
+
+
