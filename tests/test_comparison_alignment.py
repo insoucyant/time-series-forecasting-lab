@@ -78,18 +78,18 @@ def test_alignment_output_columns():
     aligned = align_forecasts(forecasts)
 
     expected_column = [
-        *MATCHING_COLUMNS,
-        "y_true",
-        "y_pred_mean",
-        "y_pred_seasonal_naive",
-    ]
+    *MATCHING_COLUMNS,
+    "y_true",
+    "y_pred__mean",
+    "y_pred__seasonal_naive",
+]
 
     assert aligned.columns.tolist() == expected_column
 
 # Test Prediction Preservations
 
 @pytest.mark.parametrize(
-    "model_id","expected",
+    "model_id, expected",
     [
         ("seasonal_naive", [9.0, 9.0, 9.0]),
         ("mean", [4.5, 4.5, 4.5]),
@@ -99,11 +99,13 @@ def test_alignment_preserves_predictions(
     model_id,
     expected,
 ):
+
     forecasts = make_alignment_forecasts()
+
     aligned = align_forecasts(forecasts)
 
     np.testing.assert_array_equal(
-        aligned[f"y_pred_{model_id}"].to_numpy(),
+        aligned[f"y_pred__{model_id}"].to_numpy(),
         np.array(expected),
     )
 
@@ -162,12 +164,25 @@ def test_alignment_exact_expected_output():
             ),
             "horizon": [1, 2, 3],
             "y_true": [10.0, 11.0, 12.0],
-            "y_pred_mean": [4.5, 4.5, 4.5],
-            "y_pred_seasonal_naive": [9.0, 9.0, 9.0],
+            "y_pred__mean": [4.5, 4.5, 4.5],
+            "y_pred__seasonal_naive": [9.0, 9.0, 9.0],
         }
     )
 
     pd.testing.assert_frame_equal(
         aligned,
         expected,
+    )
+
+
+
+
+
+def test_alignment_preserves_actual_values():
+    forecasts = make_alignment_forecasts()
+    aligned = align_forecasts(forecasts)
+
+    np.testing.assert_array_equal(
+        aligned["y_true"].to_numpy(),
+        np.array([10.0, 11.0, 12.0]),
     )
