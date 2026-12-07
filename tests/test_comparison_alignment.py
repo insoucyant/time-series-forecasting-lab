@@ -129,3 +129,12 @@ def test_alignment_preserves_observation_keys():
     )
 
 
+# Test observation uniqueness
+def test_alignment_has_unique_observations():
+
+    forecasts = make_alignment_forecasts()
+    aligned = align_forecasts(forecasts)
+
+    assert not aligned.duplicated(
+        subset=MATCHING_COLUMNS
+    ).any()
