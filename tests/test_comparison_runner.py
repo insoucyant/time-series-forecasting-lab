@@ -102,3 +102,17 @@ def test_comparison_output_shapes(
         getattr(results, attribute).shape == expected_shape
     )
 
+
+# Test the overall metric columns
+def test_comparison_overall_columns():
+
+    forecasts = make_comparison_forecasts()
+    results = compare_forecasts(forecasts)
+
+    assert results.overall.columns.tolist() == [
+        "mae",
+        "mse",
+        "rmse",
+        "bias",
+        "model_id",
+    ]
