@@ -318,4 +318,44 @@ def test_comparison_rejects_invalid_ranking_metric(
             ranking_metric=ranking_metric,
         )
 
+@pytest.mark.parametrize(
+    "ranking_metric, expected_winner",
+    [
+        ("mae", "seasonal_naive"),
+        ("mse", "mean"),
+        ("rmse", "mean"),
+    ],
+)
+def test_comparison_ranking_depends_on_metric(
+    ranking_metric,
+    expected_winner,
+):
+    # Test that selected ranking metric actually matters
+
+    forecasts = make_comparison_forecasts()
+
+    forecasts.loc[
+        forecasts["model_id"] == "seasonal_naive",
+        "y_pred",
+    ] = [10.0, 11.0, 21.0]
+
+    forecasts.loc[
+        forecasts["model_id"] == "mean",
+        "y_pred",
+    ] = [14.0, 15.0, 16.0]
+
+    results = compare_forecasts(
+        forecasts,
+        ranking_metric=ranking_metric,
+    )
+
+    assert (
+        results.leaderboard.iloc[0]["model_id"]
+        == expected_winner
+    )
+
+    assert (
+        results.leaderboard.iloc[0]["rank"]
+        == 1
+    )
 
