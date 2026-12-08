@@ -56,4 +56,28 @@ def test_comparison_returns_comparison_results():
         results,
         ComparisonResults,
     )
-        
+
+
+# Test that all five outputs are DataFrames
+@pytest.mark.parametrize(
+    "attribute",
+    [
+        "aligned_forecasts",
+        "overall",
+        "by_fold",
+        "by_horizon",
+        "leaderboard",
+    ],
+)
+def test_comparison_result_contains_dataframes(
+    attribute
+):
+    forecasts = make_comparison_forecasts()
+    results = compare_forecasts(forecasts)
+
+    assert isinstance(
+        getattr(results, attribute),
+        pd.DataFrame,
+    )
+
+    
