@@ -166,3 +166,38 @@ def test_comparison_overall_metric_values(
         rtol=1e-10,
         atol=1e-10,
     )
+
+
+# Test fold level numerical correctness
+def test_comparison_single_fold_metrics():
+
+    forecasts = make_comparison_forecasts()
+    results = compare_forecasts(forecasts)
+
+    metric_columns = [
+        "mae",
+        "mse",
+        "rmse",
+        "bias",
+    ]
+
+    overall = (
+        results.overall
+        .set_index("model_id")
+        .sort_index()
+    )
+
+    by_fold = (
+        results.by_fold
+        .set_index("model_id")
+        .sort_index()
+    )
+
+    pd.testing.assert_frame_equal(
+        overall[metric_columns],
+        by_fold[metric_columns]
+    )
+
+    assert results.by_fold["fold_id"].tolist() == [
+        1,1
+    ]
