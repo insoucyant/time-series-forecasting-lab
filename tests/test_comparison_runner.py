@@ -7,6 +7,8 @@ from ts_forecasting_lab.comparison.runner import (
     compare_forecasts,
 )
 
+
+# Create the test data helper
 def make_comparison_forecasts() -> pd.DataFrame:
 
     records = []
@@ -42,4 +44,16 @@ def make_comparison_forecasts() -> pd.DataFrame:
             )
 
     return pd.DataFrame(records)
+
+
+# Test the return type
+def test_comparison_returns_comparison_results():
+
+    forecasts = make_comparison_forecasts()
+    results = compare_forecasts(forecasts)
+
+    assert isinstance(
+        results,
+        ComparisonResults,
+    )
         
