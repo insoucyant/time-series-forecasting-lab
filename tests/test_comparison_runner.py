@@ -257,5 +257,36 @@ def test_comparison_default_ranking():
     assert leaderboard["rank"].tolist() == [
         1, 2
     ]
-    
+
+
+@pytest.mark.parametrize(
+    "ranking_metric",
+    ["mae", "mse", "rmse"],
+)
+def test_comparison_supported_ranking_metrics(
+    ranking_metric,
+):
+    # Test all supported ranking metrics
+
+    forecasts = make_comparison_forecasts()
+
+    results = compare_forecasts(
+        forecasts,
+        ranking_metric=ranking_metric
+    )
+
+    leaderboard = results.leaderboard
+
+    assert leaderboard[
+        ranking_metric
+    ].is_monotonic_increasing
+
+    assert leaderboard["rank"].tolist() == [
+        1, 2
+    ]
+
+    assert leaderboard["model_id"].tolist() == [
+        "seasonal_naive",
+        "mean",
+    ]
 
