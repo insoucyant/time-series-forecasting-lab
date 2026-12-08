@@ -45,6 +45,8 @@ def make_comparison_forecasts() -> pd.DataFrame:
 
     return pd.DataFrame(records)
 
+# Category A: Output Contract and numerical correctness
+
 
 # Test the return type
 def test_comparison_returns_comparison_results():
@@ -235,3 +237,25 @@ def test_comparison_horizon_metric_values(
         model_metrics["mae"].to_numpy(),
         expected_mae,
     )
+
+
+# Category B : Ranking metrics, deterministic ordering and tied model performance
+
+
+def test_comparison_default_ranking():
+    # Test the default ranking metric
+
+    forecasts = make_comparison_forecasts()
+    results = compare_forecasts(forecasts)
+    leaderboard = results.leaderboard
+
+    assert leaderboard["model_id"].tolist() == [
+        "seasonal_naive",
+        "mean",
+    ]
+
+    assert leaderboard["rank"].tolist() == [
+        1, 2
+    ]
+    
+
