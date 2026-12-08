@@ -80,4 +80,25 @@ def test_comparison_result_contains_dataframes(
         pd.DataFrame,
     )
 
-    
+# Test the output shapes
+@pytest.mark.parametrize(
+    "attribute, expected_shape",
+    [
+        ("aligned_forecasts", (3, 8)),
+        ("overall", (2,5)),
+        ("by_fold", (2, 6)),
+        ("by_horizon", (6, 6)),
+        ("leaderboard", (2, 6)),
+    ],
+)
+def test_comparison_output_shapes(
+    attribute,
+    expected_shape
+):
+    forecasts = make_comparison_forecasts()
+    results = compare_forecasts(forecasts)
+
+    assert(
+        getattr(results, attribute).shape == expected_shape
+    )
+

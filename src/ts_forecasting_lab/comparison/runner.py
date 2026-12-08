@@ -27,7 +27,7 @@ class ComparisonResults:
     overall: pd.DataFrame
     by_fold: pd.DataFrame
     by_horizon: pd.DataFrame
-    leaderbaord: pd.DataFrame
+    leaderboard: pd.DataFrame
 
 def compare_forecasts(
         forecasts: pd.DataFrame,
@@ -107,5 +107,5 @@ def compare_forecasts(
         overall=overall,
         by_fold=by_fold,
         by_horizon=by_horizon,
-        leaderbaord=leaderboard,
+        leaderboard=leaderboard,
     )
