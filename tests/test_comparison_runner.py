@@ -290,3 +290,32 @@ def test_comparison_supported_ranking_metrics(
         "mean",
     ]
 
+
+
+@pytest.mark.parametrize(
+        "ranking_metric",
+        [
+            "bias",
+            "accuracy",
+            "MAE",
+            "",
+            None,
+        ],
+)
+def test_comparison_rejects_invalid_ranking_metric(
+        ranking_metric,
+):
+    # Test rejection of unsupported ranking metrics
+
+    forecasts = make_comparison_forecasts()
+
+    with pytest.raises(
+        ValueError,
+        match="Unsupported ranking metric",
+    ):
+        compare_forecasts(
+            forecasts,
+            ranking_metric=ranking_metric,
+        )
+
+
