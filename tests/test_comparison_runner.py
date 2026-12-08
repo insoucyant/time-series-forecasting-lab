@@ -201,3 +201,37 @@ def test_comparison_single_fold_metrics():
     assert results.by_fold["fold_id"].tolist() == [
         1,1
     ]
+
+
+@pytest.mark.parametrize(
+        "model_id, expected_mae",
+        [
+            ("seasonal_naive", [1.0, 2.0, 3.0]),
+            ("mean", [5.5, 6.5, 7.5]),
+        ],
+)
+def test_comparison_horizon_metric_values(
+    model_id,
+    expected_mae,
+):
+    # Test horizon level correctness
+
+    forecasts = make_comparison_forecasts()
+    results = compare_forecasts(forecasts)
+
+    model_metrics = (
+        results.by_horizon
+        .loc[
+            results.by_horizon["model_id"] == model_id
+        ]
+        .sort_values("horizon")
+    )
+
+    assert model_metrics["horizon"].tolist() == [
+        1, 2, 3
+    ]
+
+    np.testing.assert_allclose(
+        model_metrics["mae"].to_numpy(),
+        expected_mae,
+    )
