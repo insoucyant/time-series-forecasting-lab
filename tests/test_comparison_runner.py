@@ -116,3 +116,53 @@ def test_comparison_overall_columns():
         "bias",
         "model_id",
     ]
+
+
+# Test overall numerical correctness
+@pytest.mark.parametrize(
+    "model_id, expected_metrics",
+    [
+        (
+            "seasonal_naive",
+            [
+                2.0,
+                14.0 / 3.0,
+                np.sqrt(14.0 / 3.0),
+                -2.0,
+            ],
+        ),
+        (
+            "mean",
+            [
+                6.5,
+                128.75 / 3.0,
+                np.sqrt(128.75 / 3.0),
+                -6.5,
+            ],
+        ),
+    ],
+)
+def test_comparison_overall_metric_values(
+    model_id,
+    expected_metrics,
+):
+
+    forecasts = make_comparison_forecasts()
+    results = compare_forecasts(forecasts)
+
+    actual_metrics = (
+        results.overall
+        .set_index("model_id")
+        .loc[
+            model_id,
+            ["mae", "mse", "rmse", "bias"],
+        ]
+        .to_numpy(dtype=float)
+    )
+
+    np.testing.assert_allclose(
+        actual_metrics,
+        expected_metrics,
+        rtol=1e-10,
+        atol=1e-10,
+    )
