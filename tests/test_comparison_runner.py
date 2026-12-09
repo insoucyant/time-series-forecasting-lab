@@ -377,3 +377,31 @@ def test_comparison_equal_performance_equal_rank():
         "seasonal_naive",
     ]
 
+
+def test_comparison_competition_ranking():
+    # Test competition ranking with three models
+    forecasts = make_comparison_forecasts()
+    
+    third_model = forecasts.loc[
+        forecasts["model_id"] == "seasonal_naive",
+    ].copy()
+    third_model["model_id"] = "third_model"
+    third_model["run_id"] = "run_03" 
+
+    combined = pd.concat(
+        [forecasts, third_model],
+        ignore_index=True
+    )
+
+    results = compare_forecasts(combined)
+
+    assert results.leaderboard["rank"].tolist() == [
+        1, 1, 3
+    ]
+
+    assert results.leaderboard["model_id"].tolist() == [
+        "seasonal_naive",
+        "third_model",
+        "mean",
+    ]
+
