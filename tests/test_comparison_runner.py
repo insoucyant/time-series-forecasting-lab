@@ -683,3 +683,43 @@ def test_comparison_backtesting_overall_metrics(
 
 
 
+@pytest.mark.parametrize(
+    "model_id, expected_mae",
+    [
+        ("seasonal_naive", [2.0, 2.0, 2.0]),
+        ("mean", [6.5, 8.0, 9.5]),
+    ],
+)
+def test_comparison_backtesting_fold_metrics(
+    backtested_forecasts,
+    model_id,
+    expected_mae,
+):
+    # Test fold level performance
+
+    results = compare_forecasts(
+        backtested_forecasts
+    )
+
+    model_metrics = (
+        results.by_fold
+        .loc[
+            results.by_fold["model_id"] == model_id
+        ]
+        .sort_values("fold_id")
+    )
+
+    assert model_metrics["fold_id"].tolist() == [
+        1, 2, 3
+    ]
+
+    np.testing.assert_allclose(
+        model_metrics["mae"].to_numpy(),
+        expected_mae,
+    )
+
+
+       
+
+
+
