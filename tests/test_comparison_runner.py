@@ -405,3 +405,45 @@ def test_comparison_competition_ranking():
         "mean",
     ]
 
+
+def test_comparison_leaderboard_is_deterministic():
+    # Test deterministic leaderboard ordering
+
+    forecasts = make_comparison_forecasts()
+    forecasts["y_pred"] = 9.0
+
+    shuffled = forecasts.sample(
+        frac=1,
+        random_state=42,
+    ).reset_index(drop=True)
+
+    original_results = compare_forecasts(
+        forecasts
+    )
+
+    shuffled_results = compare_forecasts(
+        shuffled
+    )
+
+    pd.testing.assert_frame_equal(
+        original_results.leaderboard,
+        shuffled_results.leaderboard,
+    )
+    
+
+
+# Category C - Invalid Inputs and Immutability
+
+def test_comparison_rejects_empty_forecasts():
+    # Test rejection of empty forecasts
+
+    forecasts = make_comparison_forecasts()
+    empty_forecasts = forecasts.iloc[0:0]
+
+    with pytest.raises(
+        ValueError,
+        match="Cannot compare empty forecasts",
+    ):
+        compare_forecasts(empty_forecasts)
+
+
