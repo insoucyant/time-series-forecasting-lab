@@ -601,3 +601,35 @@ def test_comparison_backtesting_output_shapes(
     assert results.leaderboard.shape == (2, 6)
 
 
+def test_comparison_backtesting_aligned_values(
+        backtested_forecasts,
+):
+    # Test aligned forecast values
+
+    results = compare_forecasts(
+        backtested_forecasts
+    )
+
+    aligned = results.aligned_forecasts
+
+    np.testing.assert_allclose(
+        aligned["y_true"].to_numpy(),
+        list(range(10,19)),
+    )
+
+    np.testing.assert_allclose(
+        aligned["y_pred__seasonal_naive"].to_numpy(),
+        [9.0] * 3 + [12.0] * 3 + [15.0] * 3,
+    )
+
+    np.testing.assert_allclose(
+        aligned["y_pred__mean"].to_numpy(),
+        [4.5] * 3 + [6.0] * 3 + [7.5] * 3,
+    )
+
+    assert not aligned.isna().any().any()
+
+    
+
+
+
