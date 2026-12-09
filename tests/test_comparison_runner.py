@@ -757,4 +757,31 @@ def test_comparison_backtesting_horizon_metrics(
     )
 
 
+def test_comparison_backtesting_leaderboard(
+        backtested_forecasts,
+):
+
+    results = compare_forecasts(
+        backtested_forecasts
+    )
+
+    leaderboard = results.leaderboard
+
+    assert leaderboard["model_id"].tolist() == [
+        "seasonal_naive",
+        "mean",
+    ]
+
+    assert leaderboard["rank"].tolist() == [
+        1, 2
+    ]
+
+    np.testing.assert_allclose(
+        leaderboard["mae"].to_numpy(),
+        [2.0, 8.0],
+    )
+
+
+
+
 
