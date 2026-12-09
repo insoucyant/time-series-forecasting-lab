@@ -474,5 +474,15 @@ def test_comparison_rejects_mismatched_observations():
     ):
         compare_forecasts(forecasts)
 
+def test_comparison_rejects_inconsistent_actuals():
+    #Test rejection of inconsistent actual values
 
+    forecasts = make_comparison_forecasts()
+    forecasts.loc[5, "y_true"] = 99.0
+
+    with pytest.raises(
+        ValueError,
+        match="inconsistent actual values",
+    ):
+        compare_forecasts(forecasts)
 
