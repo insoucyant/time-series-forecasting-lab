@@ -486,3 +486,24 @@ def test_comparison_rejects_inconsistent_actuals():
     ):
         compare_forecasts(forecasts)
 
+
+def test_comparison_rejects_duplicate_records():
+    # test rejection of duplicate forecasts records
+
+    forecasts = make_comparison_forecasts()
+
+    duplicate_forecasts = pd.concat(
+        [
+            forecasts,
+            forecasts.iloc[[0]]
+        ],
+        ignore_index=True,
+    )
+
+    with pytest.raises(
+        ValueError,
+        match="Duplicate forecast records",
+    ):
+        compare_forecasts(duplicate_forecasts)
+
+
