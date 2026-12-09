@@ -583,3 +583,21 @@ def backtested_forecasts() -> pd.DataFrame:
     )
 
 
+def test_comparison_backtesting_output_shapes(
+    backtested_forecasts,
+):
+    # Test integration output shapes
+
+    assert backtested_forecasts.shape == (18, 11)
+
+    results = compare_forecasts(
+        backtested_forecasts
+    )
+
+    assert results.aligned_forecasts.shape == (9,8)
+    assert results.overall.shape == (2, 5)
+    assert results.by_fold.shape == (6, 6)
+    assert results.by_horizon.shape == (6,6)
+    assert results.leaderboard.shape == (2, 6)
+
+
