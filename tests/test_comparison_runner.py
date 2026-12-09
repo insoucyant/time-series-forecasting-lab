@@ -447,3 +447,21 @@ def test_comparison_rejects_empty_forecasts():
         compare_forecasts(empty_forecasts)
 
 
+def test_comparison_rejects_single_model():
+    # Test rejection of a single model
+
+    forecasts = make_comparison_forecasts()
+
+    single_model = forecasts.loc[
+        forecasts["model_id"] == "mean"
+    ].copy()
+
+    with pytest.raises(
+        ValueError,
+        match="at least two distinct models"
+    ):
+        compare_forecasts(single_model)
+
+
+
+
