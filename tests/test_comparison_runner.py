@@ -629,7 +629,57 @@ def test_comparison_backtesting_aligned_values(
 
     assert not aligned.isna().any().any()
 
-    
+
+@pytest.mark.parametrize(
+        "model_id, expected_metrics",
+        [
+            (
+                "seasonal_naive",
+                [
+                    2.0,
+                    14.0 / 3.0,
+                    np.sqrt(14.0 / 3.0),
+                    -2.0
+                ],
+            ),
+            (
+                "mean",
+                [
+                    8.0,
+                    595.5 / 9.0,
+                    np.sqrt(595.5 / 9.0),
+                    -8.0,
+                ],
+            ),
+        ],
+)
+def test_comparison_backtesting_overall_metrics(
+    backtested_forecasts,
+    model_id,
+    expected_metrics,
+):
+    # Test Overall numerical correctness
+
+    results = compare_forecasts(
+        backtested_forecasts
+    )
+
+    actual_metrics = (
+        results.overall
+        .set_index("model_id")
+        .loc[
+            model_id,
+            ["mae", "mse", "rmse", "bias"],
+        ]
+        .to_numpy(dtype=float)
+    )
+
+    np.testing.assert_allclose(
+        actual_metrics,
+        expected_metrics,
+        rtol=1e-10,
+        atol=1e-10,
+    )
 
 
 
