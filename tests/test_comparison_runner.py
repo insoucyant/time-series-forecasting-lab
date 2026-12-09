@@ -359,3 +359,21 @@ def test_comparison_ranking_depends_on_metric(
         == 1
     )
 
+
+def test_comparison_equal_performance_equal_rank():
+    # Test tied model performance
+
+    forecasts = make_comparison_forecasts()
+
+    forecasts["y_pred"] = 9.0
+    results = compare_forecasts(forecasts)
+
+    assert results.leaderboard["rank"].tolist() == [
+        1,1
+    ]
+
+    assert results.leaderboard["model_id"].tolist() == [
+        "mean",
+        "seasonal_naive",
+    ]
+
