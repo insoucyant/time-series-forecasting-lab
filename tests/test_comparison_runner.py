@@ -458,10 +458,21 @@ def test_comparison_rejects_single_model():
 
     with pytest.raises(
         ValueError,
-        match="at least two distinct models"
+        match="at least two distinct models",
     ):
         compare_forecasts(single_model)
 
+def test_comparison_rejects_mismatched_observations():
+    # Test rejection of mismatched observations
+
+    forecasts = make_comparison_forecasts()
+    forecasts = forecasts.drop(index=5)
+
+    with pytest.raises(
+        ValueError,
+        match="different forecast observations",
+    ):
+        compare_forecasts(forecasts)
 
 
 
