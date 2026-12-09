@@ -719,7 +719,42 @@ def test_comparison_backtesting_fold_metrics(
     )
 
 
-       
+
+
+@pytest.mark.parametrize(
+        "model_id, expected_mae",
+        [
+            ("seasonal_naive", [1.0, 2.0, 3.0]),
+            ("mean", [7.0, 8.0, 9.0]),
+        ],
+)
+def test_comparison_backtesting_horizon_metrics(
+    backtested_forecasts,
+    model_id,
+    expected_mae,
+):
+    # test horizon level performace
+
+    results = compare_forecasts(
+        backtested_forecasts
+    )
+
+    model_metrics = (
+        results.by_horizon
+        .loc[
+            results.by_horizon["model_id"] == model_id
+        ]
+        .sort_values("horizon")
+    )
+
+    assert model_metrics["horizon"].tolist() == [
+        1, 2, 3
+    ]
+
+    np.testing.assert_allclose(
+        model_metrics["mae"].to_numpy(),
+        expected_mae,
+    )
 
 
 
