@@ -38,3 +38,38 @@ class ExperimentArtifacts:
     metadata: dict
     artifact_dir: Path 
 
+
+# Define the reader function.
+def load_experiment_artifacts(
+        *,
+        artifact_root: Path,
+        experiment_name: str,
+        run_id: str,
+) -> ExperimentArtifacts:
+    """Retrieve and validated persistent experiment artifacts."""
+
+    validate_identifier(experiment_name)
+    validate_identifier(run_id)
+
+    artifact_dir = (
+        Path(artifact_root)
+        / "experiments"
+        / experiment_name
+        / run_id
+    )
+
+    if not artifact_dir.is_dir():
+        raise FileNotFoundError(
+            f"Artifact directory not found: {artifact_dir}"
+        )
+
+    missing_files = [
+        filename
+        for filename in REQUIRED_ARTIFACT_FILES
+        if not (artifact_dir / filename).is_file()
+    ]
+
+    if missing_files:
+        raise FileNotFoundError(
+            f"Missing required artifact files: {missing_files}"
+        )
