@@ -7,6 +7,17 @@ from ts_forecasting_lab.comparison.runner import (
     compare_forecasts,
 )
 
+from ts_forecasting_lab.data.dataset import ForecastDataset
+from ts_forecasting_lab.backtesting.splitter import BacktestConfig
+from ts_forecasting_lab.backtesting.runner import run_backtest
+
+from ts_forecasting_lab.models.statistical.naive import (
+    SeasonalNaiveForecaster,
+)
+from ts_forecasting_lab.models.statistical.mean import (
+    MeanForecaster,
+)
+
 
 # Create the test data helper
 def make_comparison_forecasts() -> pd.DataFrame:
@@ -515,6 +526,60 @@ def test_comparison_does_not_modify_input():
     pd.testing.assert_frame_equal(
         forecasts,
         original,
+    )
+
+
+# Category D - End-to-end backtesting integration
+
+# Creat an integration test fixture
+@pytest.fixture
+def backtested_forecasts() -> pd.DataFrame:
+
+    data = pd.DataFrame(
+        {
+            "date": pd.date_range(
+                "2026-01-01",
+                periods=20,
+                freq="D"
+            ),
+            "sales": list(range(20))
+        }
+    )
+
+    dataset = ForecastDataset(
+        data=data,
+        timestamp_col="date",
+        target_col="sales",
+        frequency="D"
+    )
+
+    config = BacktestConfig(
+        strategy="expanding",
+        initial_train_size=10,
+        horizon=3,
+        step=3,
+        gap=0
+    )
+
+    naive_forecasts = run_backtest(
+        dataset=dataset,
+        config=config,
+        model_factory=lambda: SeasonalNaiveForecaster(
+            season_length=1
+        ),
+        run_id="naive_run",
+    )
+
+    mean_forecasts = run_backtest(
+        dataset=dataset,
+        config=config,
+        model_factory=MeanForecaster,
+        run_id="mean_run",
+    )
+
+    return pd.concat(
+        [naive_forecasts, mean_forecasts],
+        ignore_index=True,
     )
 
 
