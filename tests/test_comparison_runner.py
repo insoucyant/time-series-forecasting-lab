@@ -506,4 +506,15 @@ def test_comparison_rejects_duplicate_records():
     ):
         compare_forecasts(duplicate_forecasts)
 
+def test_comparison_does_not_modify_input():
+    # Test input immutability
+
+    forecasts = make_comparison_forecasts()
+    original = forecasts.copy(deep=True)
+    compare_forecasts(forecasts)
+    pd.testing.assert_frame_equal(
+        forecasts,
+        original,
+    )
+
 
