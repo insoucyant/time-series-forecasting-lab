@@ -666,6 +666,68 @@ def test_artifact_reader_rejects_inconsistent_metadata(
         load_test_artifacts(
             persisted_artifacts
         )
+
+# S/W Engg Concept: Referential Integrity
+# Our experiment has three representations of its identity
+# Directory identity <--> Metadata Identity <--> Forecast Identity
+# If these representations disagree, we cannot reliably establish which experiment produced the stored forecasts
+
+
+@pytest.mark.parametrize(
+    "field, error_message",
+    [
+        (
+            "run_id",
+            "Metadata run_id does not match",
+        ),
+        (
+            "experiment_name",
+            "Metadata experiment name does not match"
+        ),
+    ],
+)
+def test_artifact_reader_rejects_msiing_metadata_identifier(
+    persisted_artifacts,
+    field,
+    error_message,
+):
+    # Test missing metadata identifiers
+    metadata = persisted_artifacts[
+        "metadata"
+    ].copy()
+
+    metadata.pop(field)
+
+    metadata_path = (
+        persisted_artifacts["artifact_dir"]
+        / "metadata.json"
+    ) 
+
+    metadata_path.write_text(
+        json.dumps(metadata),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(
+        ValueError,
+        match=error_message
+    ):
+
+        load_test_artifacts(
+            persisted_artifacts
+            )
+
+# Test empty forecasts records
+
+
+# Test missing forecast run ID column
+
+# Test inconsistent forecast run IDs
+
+# Test malformed timestamps
+
+# Test Completely empty CSV files
+
 #***********************************************************
 """ Category D: Round-trip Integration """
 """ Can we write an experiment and reconstruct it correctly? """
