@@ -122,7 +122,7 @@ def persisted_artifacts(tmp_path):
         "overall": overall,
         "by_fold": by_fold,
         "by_horizon": by_horizon,
-        "meatdata": metadata,
+        "metadata": metadata,
     }
 
 # Create a reusable loading helper
@@ -234,6 +234,21 @@ def test_artifact_reader_evaluation_values(
         actual,
         expected,
         check_exact=True,
+    )
+
+
+def test_artifact_reader_metadata_values(
+    persisted_artifacts,
+):
+    # Test metadata retrieval
+
+    result = load_test_artifacts(
+        persisted_artifacts
+    )
+
+    assert (
+        result.metadata 
+        == persisted_artifacts["metadata"]
     )
 
 #***********************************************************
