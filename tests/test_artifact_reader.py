@@ -537,6 +537,10 @@ def test_artifact_reader_rejects_invalid_run_id(
             experiment_name="experiment_01",
             run_id=run_id,
         )
+
+
+# Path Traversal: Path traversal occurs when an identifier containing directory navigation characters 
+# allow a programs to access locations outside its intended directory.
 #***********************************************************
 """ Category C: Data Integrity """
 """ Does the reader detect inconsistent or malformed stored information? """
