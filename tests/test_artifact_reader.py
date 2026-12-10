@@ -94,7 +94,7 @@ def persisted_artifacts(tmp_path):
         )
 
     overall.to_csv(
-        artifact_dir / "mtrics_overall.csv",
+        artifact_dir / "metrics_overall.csv",
         index=False,
     )
 
@@ -153,7 +153,18 @@ def load_test_artifacts(
 """ Category A: Successful Retrieval """
 """ Does the reader return the expected objects and data? """
 #***********************************************************
+def test_artifact_reader_returns_experiment_artifacts(
+    persisted_artifacts,
+):
+    # Test the return type
+    result = load_test_artifacts(
+        persisted_artifacts,
+    )
 
+    assert isinstance(
+        result,
+        ExperimentArtifacts,
+    )
 
 
 #***********************************************************
