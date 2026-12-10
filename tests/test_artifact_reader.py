@@ -166,6 +166,31 @@ def test_artifact_reader_returns_experiment_artifacts(
         ExperimentArtifacts,
     )
 
+@pytest.mark.parametrize(
+    "attribute, expected_type",
+    [
+        ("forecasts", pd.DataFrame),
+        ("evaluation", EvaluationResults),
+        ("metadata", dict),
+        ("artifact_dir", Path),
+    ],
+)
+def test_artifact_reader_attribute_types(
+    persisted_artifacts,
+    attribute,
+    expected_type,
+):
+    # Test the types of returned attributes
+
+    result = load_test_artifacts(
+        persisted_artifacts
+    )
+
+    assert isinstance(
+        getattr(result, attribute),
+        expected_type,
+    )
+
 
 #***********************************************************
 """ Category B: Filesystem and identifier validation """
