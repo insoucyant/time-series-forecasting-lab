@@ -267,6 +267,27 @@ def test_artifact_reader_directory(
 
     assert result.artifact_dir.is_dir()
 
+@pytest.mark.parametrize(
+    "column",
+    [
+        "forecast_origin",
+        "target_timestamp",
+    ],
+)
+def test_artifact_reader_restores_timestamps(
+    persisted_artifacts,
+    column,
+):
+    # test timestamp restoration
+
+    result = load_test_artifacts(
+        persisted_artifacts
+    )
+
+    assert pd.api.types.is_datetime64_any_dtype(
+        result.forecasts[column]
+    )
+
 #***********************************************************
 """ Category B: Filesystem and identifier validation """
 """ Does the reader reject missing files and invalid locations? """
