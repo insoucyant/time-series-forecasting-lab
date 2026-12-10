@@ -717,7 +717,29 @@ def test_artifact_reader_rejects_msiing_metadata_identifier(
             persisted_artifacts
             )
 
-# Test empty forecasts records
+
+def test_artifact_reader_rejects_empty_forecasts(
+    persisted_artifacts,
+):
+    # Test empty forecasts records
+
+    forecasts = persisted_artifacts[
+        "forecasts"
+    ].iloc[0:0]
+
+    forecasts.to_csv(
+        persisted_artifacts["artifact_dir"]
+        / "forecasts.csv",
+        index=False,
+    )
+
+    with pytest.raises(
+        ValueError,
+        match="Cannot load empty forecasts",
+    ):
+        load_test_artifacts(
+            persisted_artifacts
+        )
 
 
 # Test missing forecast run ID column
