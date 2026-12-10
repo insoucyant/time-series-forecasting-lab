@@ -450,6 +450,34 @@ def test_artifact_reader_reports_multiple_missing_files(
     for filename in missing_files:
         assert filename in str(exc_info.value)
 
+# Why is teh above a separate test?
+# Our implementation collects all missing files before rainsing an exception. 
+# This is more important that reporting only the first missing file.
+# This is sometimes called **error aggregation**.
+
+
+def test_artifact_reader_rejects_directory_as_file(
+    persisted_artifacts,
+):
+    # Test when a required file is actually a directory
+
+    file_path = (
+        persisted_artifacts["artifact_dir"]
+        / "forecasts.csv"
+    )
+
+    file_path.unlink()
+
+    file_path.mkdir()
+
+    with pytest.raises(
+        FileNotFoundError,
+        match="Missing required artifact files",
+    ):
+        load_test_artifacts(
+            persisted_artifacts
+        )
+
 #***********************************************************
 """ Category C: Data Integrity """
 """ Does the reader detect inconsistent or malformed stored information? """
