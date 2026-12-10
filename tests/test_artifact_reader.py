@@ -414,6 +414,42 @@ def test_artifact_reader_rejects_missing_file(
         )
 
     assert filename in str(exc_info.value)
+
+# Path.unlink(). The unlink() method removes a file from teh system.
+# Pytgon concept: Capturing an exception
+# The variable 'exc_info' contains information about the captured exception.
+# We can retrieve the exception message using: str(exc_info.value)
+
+
+def test_artifact_reader_reports_multiple_missing_files(
+    persisted_artifacts,
+):
+    # test when multipe artifact files are missing 
+
+    artifact_dir = persisted_artifacts[
+        "artifact_dir"
+    ]
+
+    missing_files = [
+        "forecasts.csv",
+        "metadata.json",
+    ]
+
+    for filename in missing_files:
+        (artifact_dir / filename).unlink()
+
+    with pytest.raises(
+        FileNotFoundError,
+        match="Missing required artifact files."
+    ) as exc_info:
+
+        load_test_artifacts(
+            persisted_artifacts
+        )
+
+    for filename in missing_files:
+        assert filename in str(exc_info.value)
+
 #***********************************************************
 """ Category C: Data Integrity """
 """ Does the reader detect inconsistent or malformed stored information? """
