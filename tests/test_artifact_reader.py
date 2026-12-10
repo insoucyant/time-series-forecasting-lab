@@ -478,6 +478,37 @@ def test_artifact_reader_rejects_directory_as_file(
             persisted_artifacts
         )
 
+# path.exists(): Whether the path exists
+# path.is_file(): Whether the path refers to a file
+# path.is_dir(): Whether the apth refers to a directory.
+
+@pytest.mark.parametrize(
+    "experiment_name",
+    [
+        "",
+        "..",
+        "../outside",
+        "experiment 01",
+        "experiment/01",
+        None,
+    ],
+)
+def test_artifact_reader_rejects_invalid_experiment_name(
+    tmp_path,
+    experiment_name,
+):
+    # test invalid experiment identifiers
+
+    with pytest.raises(
+        ValueError,
+        match="Invalid identifier|Identifier must be a string",
+    ):
+        load_experiment_artifacts(
+            artifact_root=tmp_path,
+            experiment_name=experiment_name,
+            run_id="run_001",
+        )
+
 #***********************************************************
 """ Category C: Data Integrity """
 """ Does the reader detect inconsistent or malformed stored information? """
