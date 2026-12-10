@@ -798,8 +798,37 @@ def test_artifact_reader_rejects_inconsistent_forecast_run_id(
         )
 
 
-def test_artifact_reader_rejects_invalid_timestamp():
-    # Test malformed timestamps
+@pytest.mark.parametrize(
+    "column",
+    [
+        "forecast_origin",
+        "target_timestamp",
+    ],
+)
+def test_artifact_reader_rejects_invalid_timestamp(
+    persisted_artifacts,
+    column,
+):
+
+    forecasts = persisted_artifacts[
+        "forecasts"
+    ].copy(deep=True)
+
+    forecasts[column] = forecasts[column].astype(str)
+
+    forecasts.loc[0, column] = "not-a-date"
+
+    forecasts.to_csv(
+        persisted_artifacts["artifact_dir"]
+        / "forecasts.csv",
+        index=False,
+    )
+
+    with pytest.raises(ValueError):
+
+        load_test_artifacts(
+            persisted_artifacts
+        )
 
 # Test Completely empty CSV files
 
