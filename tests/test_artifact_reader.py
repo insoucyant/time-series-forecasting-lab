@@ -288,11 +288,61 @@ def test_artifact_reader_restores_timestamps(
         result.forecasts[column]
     )
 
+
+def test_artifact_reader_does_not_modify_files(
+    persisted_artifacts,
+):
+    # Test that reading does not modify stored files
+
+    artifact_dir = persisted_artifacts[
+        "artifact_dir"
+    ]
+
+    before = {
+        path.name: path.read_bytes()
+        for path in artifact_dir.iterdir()
+        if path.is_file()
+    }
+
+    load_test_artifacts(
+        persisted_artifacts
+    )
+
+    after = {
+        path.name: path.read_bytes()
+        for path in artifact_dir.iterdir()
+        if path.is_file()
+    }
+
+    assert before == after
+
+# iterdir() returns the entries within a directory.
+# read_bytes() reads the raw binary content of a file.
+
+
 #***********************************************************
-""" Category B: Filesystem and identifier validation """
+""" Category B: Filesystem and Identifier Validation """
 """ Does the reader reject missing files and invalid locations? """
+""" In Category A, we tested the **happy path** - 
+the behaviour of our reader when everything is correct. """
+""" In Category B, we will test the **negative paths** - 
+how the reader behaves when the filesystem or supplied identifiers are invalid."""
 #***********************************************************
 
+def test_artifact_reader_reject_missing_root(
+    tmp_path,
+):
+    # Test a nonexistent artifact root
+
+    with pytest.raises(
+        FileNotFoundError,
+        match="Artifact directory not found",
+    ):
+        load_experiment_artifacts(
+            artifact_root=tmp_path / "nonexistent",
+            experiment_name="experiment_01",
+            run_id="run_001",
+        )
 
 
 #***********************************************************
