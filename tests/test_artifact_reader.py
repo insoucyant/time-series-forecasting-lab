@@ -809,6 +809,7 @@ def test_artifact_reader_rejects_invalid_timestamp(
     persisted_artifacts,
     column,
 ):
+    # test malformed timestamps
 
     forecasts = persisted_artifacts[
         "forecasts"
@@ -830,7 +831,36 @@ def test_artifact_reader_rejects_invalid_timestamp(
             persisted_artifacts
         )
 
-# Test Completely empty CSV files
+
+@pytest.mark.parametrize(
+    "filename",
+    [
+        "forecasts.csv",
+        "metrics_overall.csv",
+        "metrics_by_fold.csv",
+        "metrics_by_horizon.csv",
+    ],
+)
+def test_artifact_reader_rejects_empty_csv_file(
+    persisted_artifacts,
+    filename,
+):
+    # Test Completely empty CSV files
+    file_path = (
+        persisted_artifacts["artifact_dir"]
+        / filename
+    )
+
+    file_path.write_text(
+        "",
+        encoding="utf-8",
+    )
+
+    with pytest.raises(pd.errors.EmptyDataError):
+
+        load_test_artifacts(
+            persisted_artifacts
+        )
 
 #***********************************************************
 """ Category D: Round-trip Integration """
