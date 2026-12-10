@@ -82,6 +82,11 @@ def load_experiment_artifacts(
 
     if not isinstance(metadata, dict):
         raise ValueError(
+            "Artifact metadata must be a JSON object."
+        )
+
+    if metadata.get("run_id") != run_id:
+        raise ValueError(
             "Metadata run_id does not match supplied run_id."
         )
 

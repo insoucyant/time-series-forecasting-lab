@@ -578,9 +578,94 @@ def test_artifact_reader_rejects_malformed_json(
             persisted_artifacts
         )
 
+# Python concept: Exception Hierarchy
+#JSONDecodeError is a specialised exception that inherits from ValueError
+# BaseException --> Exception --> ValueError -- > JSONDecodeError
+
+@pytest.mark.parametrize(
+    "invalid_metadata",
+    [
+        [],
+        "invalid_metadata",
+        123,
+        None,
+    ],
+)
+def test_artifact_reader_rejects_non_object_metadata(
+    persisted_artifacts,
+    invalid_metadata,
+):
+    # Test valid JSON with an invalid metadata structure
+
+    metadata_path = (
+        persisted_artifacts["artifact_dir"]
+        / "metadata.json"
+    )
+
+    metadata_path.write_text(
+        json.dumps(invalid_metadata),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(
+        ValueError,
+        match="Artifact metadata must be a JSON object",
+    ):
+        load_test_artifacts(
+            persisted_artifacts
+        )
 
 
 
+
+@pytest.mark.parametrize(
+    "field, invalid_value, error_message",
+    [
+        (
+            "run_id",
+            "different_run",
+            "Metadata run_id does not match",
+        ),
+        (
+            "experiment_name",
+            "different_experiment",
+            "Metadata experiment name does not match",
+        ),
+    ],
+)
+def test_artifact_reader_rejects_inconsistent_metadata(
+    persisted_artifacts,
+    field,
+    invalid_value,
+    error_message,
+):
+
+    # Test inconsistent metadata identifiers
+
+    metadata = persisted_artifacts[
+        "metadata"
+    ].copy()
+
+    metadata[field] = invalid_value
+
+    metadata_path = (
+        persisted_artifacts["artifact_dir"]
+        / "metadata.json"
+    )
+
+    metadata_path.write_text(
+        json.dumps(metadata),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(
+        ValueError,
+        match=error_message,
+    ):
+
+        load_test_artifacts(
+            persisted_artifacts
+        )
 #***********************************************************
 """ Category D: Round-trip Integration """
 """ Can we write an experiment and reconstruct it correctly? """
