@@ -329,7 +329,7 @@ the behaviour of our reader when everything is correct. """
 how the reader behaves when the filesystem or supplied identifiers are invalid."""
 #***********************************************************
 
-def test_artifact_reader_reject_missing_root(
+def test_artifact_reader_rejects_missing_root(
     tmp_path,
 ):
     # Test a nonexistent artifact root
@@ -344,6 +344,23 @@ def test_artifact_reader_reject_missing_root(
             run_id="run_001",
         )
 
+def test_artifact_reader_rejects_missing_experiment(
+    persisted_artifacts,
+):
+    # Test a nonexistent experiment
+    # Here the artifcat root exists, but the requested experiment does not.
+
+    with pytest.raises(
+        FileNotFoundError,
+        match="Artifact directory not found",
+    ):
+        load_experiment_artifacts(
+            artifact_root=persisted_artifacts[
+                "artifact_root"
+            ],
+            experiment_name="unknown_experiment",
+            run_id=persisted_artifacts["run_id"],
+        )
 
 #***********************************************************
 """ Category C: Data Integrity """
