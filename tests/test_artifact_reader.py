@@ -381,6 +381,39 @@ def test_artifact_reader_rejects_missing_run(
             ],
             run_id="unknown_run",
         )
+
+@pytest.mark.parametrize(
+    "filename",
+    [
+        "forecasts.csv",
+        "metrics_overall.csv",
+        "metrics_by_fold.csv",
+        "metrics_by_horizon.csv",
+        "metadata.json",
+    ],
+)
+def test_artifact_reader_rejects_missing_file(
+    persisted_artifacts,
+    filename,
+):
+    # Test missing required artifact files
+    file_path = (
+        persisted_artifacts["artifact_dir"]
+        / filename
+    )
+
+    file_path.unlink()
+
+    with pytest.raises(
+        FileNotFoundError,
+        match="Missing required artifact files",
+    ) as exc_info:
+
+        load_test_artifacts(
+            persisted_artifacts
+        )
+
+    assert filename in str(exc_info.value)
 #***********************************************************
 """ Category C: Data Integrity """
 """ Does the reader detect inconsistent or malformed stored information? """
