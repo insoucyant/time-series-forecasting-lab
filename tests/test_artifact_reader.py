@@ -41,7 +41,7 @@ def persisted_artifacts(tmp_path):
             "series_id": ["series_01"] * 3,
             "fold_id": [1, 1, 1], 
             "forecast_origin": pd.to_datetime(
-                ["2026-01-01"] * 3
+                ["2026-01-10"] * 3
             ),
             "target_timestamp": pd.date_range(
                 "2026-01-11",
@@ -191,6 +191,19 @@ def test_artifact_reader_attribute_types(
         expected_type,
     )
 
+
+def test_artifcat_reader_forecast_values(
+    persisted_artifacts,
+):
+    # Test the retrieved forecasts
+    result = load_test_artifacts(
+        persisted_artifacts
+    )
+
+    pd.testing.assert_frame_equal(
+        result.forecasts,
+        persisted_artifacts["forecasts"],
+    )
 
 #***********************************************************
 """ Category B: Filesystem and identifier validation """

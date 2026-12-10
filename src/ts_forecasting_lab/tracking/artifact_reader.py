@@ -119,7 +119,7 @@ def load_experiment_artifacts(
         )
 
     for column in (
-        "forecasts_origin",
+        "forecast_origin",
         "target_timestamp",
     ):
         if column in forecasts.columns:
