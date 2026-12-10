@@ -125,6 +125,30 @@ def persisted_artifacts(tmp_path):
         "meatdata": metadata,
     }
 
+# Create a reusable loading helper
+
+def load_test_artifacts(
+    persisted_artifacts,
+) -> ExperimentArtifacts:
+
+    return load_experiment_artifacts(
+        artifact_root=persisted_artifacts[
+            "artifact_root"
+        ],
+        experiment_name=persisted_artifacts[
+            "experiment_name"
+        ],
+        run_id=persisted_artifacts["run_id"],
+    )
+
+# Why do we need this helper?
+# Almost every test will call load_experiment_artifacts() with the same three arguments.
+# Rather than repeatedly writing those arguments, we encapsulated the common operation in a helper function.
+# This follows the DRY principle while keeping the individual tests focused on their specific assertions.
+
+
+
+
 #***********************************************************
 """ Category A: Successful Retrieval """
 """ Does the reader return the expected objects and data? """
@@ -149,3 +173,20 @@ def persisted_artifacts(tmp_path):
 """ Category D: Round-trip Integration """
 """ Can we write an experiment and reconstruct it correctly? """
 #***********************************************************
+
+
+
+
+
+
+
+# Gyan
+# tmp_path is a built-in pytest fixture taht provides a unique temporaray directory for each test.
+# tmp_path returns a pathlib.Path object.
+# Temporaray directory: A filesystem location intended for temporary operations
+# Test Fixture: Reusable setup that supplies dependencies to tests
+# test Isolation: Preventing one test from interfering with another
+# Test Data: Controlled information used to verify behavior
+# Filesystem Testing: Testing software taht reads, writes or manipulates files
+# test Oracle: Independently established expected results against which actual results are checked.
+
