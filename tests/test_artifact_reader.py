@@ -545,6 +545,40 @@ def test_artifact_reader_rejects_invalid_run_id(
 """ Category C: Data Integrity """
 """ Does the reader detect inconsistent or malformed stored information? """
 #***********************************************************
+# Category B established that required file exist.
+# However, the existence of a file does not guarantee that its content are valid.
+# We now need to verify the contents of those files.
+# Metadata Validation: JSON format, Object Structure, Experiment identity, Run Identity
+# Forecast Validation: Nonempty records, Run identity, Timestamp parsing, CSV reliability
+# Metadata + Forecast Validation --> Return ExperimentArtifacts
+
+# Structural Validity vs Semantic Validity
+# Validation type | Question | Example |
+# Structural | Is the expected structure present? | Does metadata.json exist? |
+# Synctactic | Is the representattion correctly formatted? | Is the JSON parseable? |
+# Semantic | Does the information make sense in its context? | Does the metadata belong to teh requested run? |
+
+def test_artifact_reader_rejects_malformed_json(
+    persisted_artifacts,
+):
+    # Test malformed JSON metadata
+    metadata_path = (
+        persisted_artifacts["artifact_dir"]
+        / "metadata.json"
+    )
+
+    metadata_path.write_text(
+        '{"run_id": ',
+        encoding="utf-8",
+    )
+
+    with pytest.raises(json.JSONDecodeError):
+
+        load_test_artifacts(
+            persisted_artifacts
+        )
+
+
 
 
 #***********************************************************
