@@ -509,6 +509,34 @@ def test_artifact_reader_rejects_invalid_experiment_name(
             run_id="run_001",
         )
 
+
+
+@pytest.mark.parametrize(
+    "run_id",
+    [
+        "",
+        "..",
+        "../outside",
+        "run 001",
+        "run/001",
+        None,
+    ],
+)
+def test_artifact_reader_rejects_invalid_run_id(
+    tmp_path,
+    run_id,
+):
+    # Test invalid run identifiers
+
+    with pytest.raises(
+        ValueError,
+        match="Invalid identifier|Identifier must be a string",
+    ):
+        load_experiment_artifacts(
+            artifact_root=tmp_path,
+            experiment_name="experiment_01",
+            run_id=run_id,
+        )
 #***********************************************************
 """ Category C: Data Integrity """
 """ Does the reader detect inconsistent or malformed stored information? """
