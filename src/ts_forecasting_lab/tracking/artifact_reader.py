@@ -120,7 +120,7 @@ def load_experiment_artifacts(
         or not forecasts["run_id"].eq(run_id).all()
     ):
         raise ValueError(
-            "Forecasts run_id does not match supplied run_id."
+            "Forecast run_id does not match supplied run_id."
         )
 
     for column in (

@@ -765,9 +765,41 @@ def test_artifact_reader_rejects_missing_run_id_column(
             persisted_artifacts
         )
 
-# Test inconsistent forecast run IDs
+@pytest.mark.parametrize(
+    "invalid_run_id",
+    [
+        "different_id",
+        None,
+    ],
+)
+def test_artifact_reader_rejects_inconsistent_forecast_run_id(
+    persisted_artifacts,
+    invalid_run_id,
+):
+    # Test inconsistent forecast run IDs
+    forecasts = persisted_artifacts[
+        "forecasts"
+    ].copy(deep=True)
 
-# Test malformed timestamps
+    forecasts.loc[0, "run_id"] = invalid_run_id
+
+    forecasts.to_csv(
+        persisted_artifacts["artifact_dir"]
+        / "forecasts.csv",
+        index=False,
+    )
+
+    with pytest.raises(
+        ValueError,
+        match="Forecast run_id does not match",
+    ):
+        load_test_artifacts(
+            persisted_artifacts
+        )
+
+
+def test_artifact_reader_rejects_invalid_timestamp():
+    # Test malformed timestamps
 
 # Test Completely empty CSV files
 
