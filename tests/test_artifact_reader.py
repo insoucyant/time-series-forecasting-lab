@@ -362,6 +362,25 @@ def test_artifact_reader_rejects_missing_experiment(
             run_id=persisted_artifacts["run_id"],
         )
 
+
+# Missing Root --> Missing Experiment --> Missing Run
+def test_artifact_reader_rejects_missing_run(
+    persisted_artifacts,
+):
+    # test a nonexistent run
+    with pytest.raises(
+        FileNotFoundError,
+        match="Artifact directory not found",
+    ):
+        load_experiment_artifacts(
+            artifact_root=persisted_artifacts[
+                "artifact_root"
+            ],
+            experiment_name=persisted_artifacts[
+                "experiment_name"
+            ],
+            run_id="unknown_run",
+        )
 #***********************************************************
 """ Category C: Data Integrity """
 """ Does the reader detect inconsistent or malformed stored information? """
