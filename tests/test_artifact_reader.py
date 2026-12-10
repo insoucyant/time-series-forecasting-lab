@@ -192,7 +192,7 @@ def test_artifact_reader_attribute_types(
     )
 
 
-def test_artifcat_reader_forecast_values(
+def test_artifact_reader_forecast_values(
     persisted_artifacts,
 ):
     # Test the retrieved forecasts
@@ -203,6 +203,37 @@ def test_artifcat_reader_forecast_values(
     pd.testing.assert_frame_equal(
         result.forecasts,
         persisted_artifacts["forecasts"],
+    )
+
+@pytest.mark.parametrize(
+    "attribute",
+    [
+        "overall",
+        "by_fold",
+        "by_horizon",
+    ],
+)
+def test_artifact_reader_evaluation_values(
+    persisted_artifacts,
+    attribute,
+):
+    # Test the retrieved evaluation metrics
+
+    result = load_test_artifacts(
+        persisted_artifacts
+    )
+
+    actual = getattr(
+        result.evaluation,
+        attribute,
+    )
+
+    expected = persisted_artifacts[attribute]
+
+    pd.testing.assert_frame_equal(
+        actual,
+        expected,
+        check_exact=True,
     )
 
 #***********************************************************
