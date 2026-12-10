@@ -251,6 +251,22 @@ def test_artifact_reader_metadata_values(
         == persisted_artifacts["metadata"]
     )
 
+def test_artifact_reader_directory(
+    persisted_artifacts,
+):
+    # Test the returned artifact directory
+
+    result = load_test_artifacts(
+        persisted_artifacts
+    )
+
+    assert (
+        result.artifact_dir
+        == persisted_artifacts["artifact_dir"]
+    )
+
+    assert result.artifact_dir.is_dir()
+
 #***********************************************************
 """ Category B: Filesystem and identifier validation """
 """ Does the reader reject missing files and invalid locations? """
