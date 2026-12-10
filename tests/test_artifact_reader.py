@@ -742,7 +742,28 @@ def test_artifact_reader_rejects_empty_forecasts(
         )
 
 
-# Test missing forecast run ID column
+
+def test_artifact_reader_rejects_missing_run_id_column(
+    persisted_artifacts,
+):
+    # Test missing forecast run ID column
+    forecasts = persisted_artifacts[
+        "forecasts"
+    ].drop(columns=["run_id"])
+
+    forecasts.to_csv(
+        persisted_artifacts["artifact_dir"]
+        / "forecasts.csv",
+        index=False
+    )
+
+    with pytest.raises(
+        ValueError,
+        match="Forecasts must contain run_id"
+    ):
+        load_test_artifacts(
+            persisted_artifacts
+        )
 
 # Test inconsistent forecast run IDs
 
