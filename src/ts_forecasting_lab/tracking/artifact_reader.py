@@ -73,3 +73,80 @@ def load_experiment_artifacts(
         raise FileNotFoundError(
             f"Missing required artifact files: {missing_files}"
         )
+
+    metadata = json.loads(
+        (artifact_dir / "metadata.json").read_text(
+            encoding="utf-8"
+        )
+    )
+
+    if not isinstance(metadata, dict):
+        raise ValueError(
+            "Metadata run_id does not match supplied run_id."
+        )
+
+    if metadata.get("experiment_name") != experiment_name:
+        raise ValueError(
+            "Metadata experiment name does not match."
+        )
+
+    forecasts = pd.read_csv(
+        artifact_dir / "forecasts.csv",
+        dtype={
+            "run_id": str,
+            "model_id": str,
+            "series_id": str,
+        },
+        float_precision="round_trip",
+    )
+
+    if forecasts.empty:
+        raise ValueError(
+            "Cannot load empty forecasts."
+        )
+
+    if "run_id" not in forecasts.columns:
+        raise ValueError(
+            "Forecasts must contain run_id."
+        )
+
+    if (
+        forecasts["run_id"].isna().any()
+        or not forecasts["run_id"].eq(run_id).all()
+    ):
+        raise ValueError(
+            "Forecasts run_id does not match supplied run_id."
+        )
+
+    for column in (
+        "forecasts_origin",
+        "target_timestamp",
+    ):
+        if column in forecasts.columns:
+            forecasts[column] = pd.to_datetime(
+                forecasts[column],
+                errors="raise",
+            )
+
+    evaluation = EvaluationResults(
+        overall=pd.read_csv(
+            artifact_dir / "metrics_overall.csv",
+            float_precision="round_trip",
+        ),
+        by_fold=pd.read_csv(
+            artifact_dir / "metrics_by_fold.csv",
+            float_precision="round_trip"
+        ),
+        by_horizon=pd.read_csv(
+            artifact_dir / "metrics_by_horizon.csv",
+            float_precision="round_trip"
+        ),
+    )
+
+    return ExperimentArtifacts(
+        forecasts=forecasts,
+        evaluation=evaluation,
+        metadata=metadata,
+        artifact_dir=artifact_dir,
+    )
+    
