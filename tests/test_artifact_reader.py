@@ -901,7 +901,7 @@ def test_artifact_reader_rejects_missing_run_id_column(
         load_test_artifacts(
             persisted_artifacts
         )
-
+# ********************************************************************************************
 @pytest.mark.parametrize(
     "invalid_run_id",
     [
@@ -934,7 +934,7 @@ def test_artifact_reader_rejects_inconsistent_forecast_run_id(
             persisted_artifacts
         )
 
-
+# ********************************************************************************************
 @pytest.mark.parametrize(
     "column",
     [
@@ -968,7 +968,7 @@ def test_artifact_reader_rejects_invalid_timestamp(
             persisted_artifacts
         )
 
-
+# ********************************************************************************************
 @pytest.mark.parametrize(
     "filename",
     [
@@ -1019,7 +1019,7 @@ def test_artifact_round_trip_forecasts(
         check_exact=True,
     )
 
-
+# ********************************************************************************************
 @pytest.mark.parametrize(
     "attribute",
     [
@@ -1054,8 +1054,57 @@ def test_artifact_round_trip_evaluation(
         check_exact=True,
     )
 
+# ********************************************************************************************
 
-# Gyan
+def test_artifact_round_trip_metadata(
+    round_trip_artifacts,
+):
+    # Test metadata round-trip equivalence
+
+    result = load_test_artifacts(
+        round_trip_artifacts,
+    )
+
+    assert (
+        result.metadata
+        == round_trip_artifacts["metadata"]
+    )
+
+# The above generates two test cases
+# We are verifying that the model information, dataset information, backtesting configuration, 
+# and experiment identifiers survive serialization and deserialization.
+# ********************************************************************************************
+def test_artifact_round_trip_directory(
+    round_trip_artifacts,
+):
+    # Test artifact directory consistency
+
+    result = load_test_artifacts(
+        round_trip_artifacts
+    )
+
+    assert (
+        result.artifact_dir
+        == round_trip_artifacts["artifact_dir"]
+    )
+# ********************************************************************************************
+
+# ********************************************************************************************
+
+# ********************************************************************************************
+
+
+
+
+
+
+
+
+
+
+
+# ********************************************************************************************
+""" Gyan
 # tmp_path is a built-in pytest fixture taht provides a unique temporaray directory for each test.
 # tmp_path returns a pathlib.Path object.
 # Temporaray directory: A filesystem location intended for temporary operations
@@ -1063,5 +1112,5 @@ def test_artifact_round_trip_evaluation(
 # test Isolation: Preventing one test from interfering with another
 # Test Data: Controlled information used to verify behavior
 # Filesystem Testing: Testing software taht reads, writes or manipulates files
-# test Oracle: Independently established expected results against which actual results are checked.
-
+# test Oracle: Independently established expected results against which actual results are checked."""
+# ********************************************************************************************
