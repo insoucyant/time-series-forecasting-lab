@@ -16,6 +16,34 @@ from ts_forecasting_lab.tracking.artifact_reader import (
     load_experiment_artifacts,
 )
 
+from ts_forecasting_lab.data.dataset import (
+    ForecastDataset,
+)
+
+from ts_forecasting_lab.backtesting.splitter import (
+    BacktestConfig,
+)
+
+from ts_forecasting_lab.backtesting.runner import (
+    run_backtest,
+)
+
+from ts_forecasting_lab.models.statistical.naive import (
+    SeasonalNaiveForecaster,
+)
+
+from ts_forecasting_lab.models.statistical.mean import (
+    MeanForecaster,
+)
+
+from ts_forecasting_lab.evaluation.runner import (
+    evaluate_forecasts,
+)
+
+from ts_forecasting_lab.tracking.artifact_writer import (
+    save_experiment_artifacts,
+)
+
 
 # Create the test fixture
 @pytest.fixture
@@ -124,6 +152,91 @@ def persisted_artifacts(tmp_path):
         "by_horizon": by_horizon,
         "metadata": metadata,
     }
+
+
+
+
+
+
+#*****************************************************************************
+#Create a round-trip integration fixture
+#*****************************************************************************
+@pytest.fixture(
+    params=["seasonal_naive", "mean"]
+)
+def round_trip_artifacts(
+    tmp_path,
+    request,
+):
+
+    model_id = request.param
+
+    data = pd.DataFrame(
+        {
+            "date": pd.date_range(
+                "2026-01-01",
+                periods=20,
+                freq="D",
+            ),
+            "Sales": list(range(20)),
+        }
+    )
+
+    datset = ForecastDataset(
+        data=data,
+        timestamp_col="date",
+        target_col="sales",
+        frequency="D",
+    )
+
+    config = BacktestConfig(
+        strategy="expanding",
+        initial_train_size=10,
+        horizon=3,
+        step=3,
+        gap=0,
+    )
+
+    model_factories = {
+        "seasonal_naive": lambda: (
+            SeasonalNaiveForecaster(
+                season_length=1
+            )
+        ),
+        "mean": MeanForecaster,
+    }
+
+    experiment_name = "round_trip_experiment"
+    run_id = f"{model_id}_run"
+
+    forecasts = run_backtest(
+        dataset=dataset,
+        config=config,
+        model_factory=model_factories[model_id],
+        run_id=run_id,
+    )
+
+    evaluation = evaluate_forecasts(
+        forecasts
+    )
+
+    metadata = {
+        "experiment_name": experiment_name,
+        "run_id": run_id,
+        "model_id": model_id,
+        "dataset": {
+            "frequency": D,
+            "observations": 20,
+        },
+        "backtesting": {
+            "strategy": "expanding",
+            "initial_train_size": 10,
+            "horizon": 3,
+            "step": 3,
+            "gap": 0,
+        },
+    }
+
 
 # Create a reusable loading helper
 
