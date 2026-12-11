@@ -1123,7 +1123,32 @@ def test_artifact_round_trip_re_evaluation(
             check_exact=True,
         )
 # ********************************************************************************************
+def test_artifact_round_trip_expected_mae(
+    round_trip_artifacts,
+):
+    #Test independent numerical expectations
 
+    result = load_test_artifacts(
+        round_trip_artifacts
+    )
+
+    expected_mae = {
+        "seasonal_naive": 2.0,
+        "mean": 8.0,
+    }
+
+    model_id = round_trip_artifacts[
+        "model_id"
+    ]
+
+    actual_mae = (
+        result.evaluation.overall
+        .iloc[0]["mae"]
+    )
+
+    assert actual_mae == pytest.approx(
+        expected_mae[model_id]
+    )
 # ********************************************************************************************
 
 
