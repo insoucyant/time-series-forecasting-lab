@@ -1,0 +1,55 @@
+schema_version: "1.0"
+
+experiment:
+  name: baseline_comparison
+  description: >
+    Compare seasonal naive and mean forecasting
+    models on a controlled synthetic time series.
+
+dataset:
+  id: synthetic_daily
+  source: synthetic
+  frequency: D
+  timestamp_col: date
+  target_col: sales
+  series_id_col: null
+
+parameters:
+  start_date: "2026-01-01"
+  periods: 20
+  pattern: linear
+  start_value: 0
+  increment: 1
+
+models:
+  - id: seasonal_naive
+    parameters: 
+      season_length: 1
+
+  - id: mean
+    parameters: {}
+
+backtesting:
+  strategy: expanding
+  initial_train_size: 10
+  horizon: 3
+  step: 3
+  gap: 0
+
+evaluation:
+  metrics:
+    - mae
+    - mse
+    - rmse
+    - bias
+
+  ranking_metric: mae
+
+reproducibility: 
+  random_seed: 42
+
+tracking: 
+  artifact_root: artifacts
+  enabled: true
+
+  
