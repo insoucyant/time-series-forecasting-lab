@@ -1145,7 +1145,7 @@ def test_artifact_round_trip_expected_mae(
         result.evaluation.overall
         .iloc[0]["mae"]
     )
-
+    
     assert actual_mae == pytest.approx(
         expected_mae[model_id]
     )
