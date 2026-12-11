@@ -1020,8 +1020,39 @@ def test_artifact_round_trip_forecasts(
     )
 
 
+@pytest.mark.parametrize(
+    "attribute",
+    [
+        "overall",
+        "by_fold",
+        "by_horizon",
+    ],
+)
+def test_artifact_round_trip_evaluation(
+    round_trip_artifacts,
+    attribute,
+):
+    # Test evaluation round-trip equivalence
 
+    result = load_test_artifacts(
+        round_trip_artifacts
+    )
 
+    actual = getattr(
+        result.evaluation,
+        attribute,
+    )
+
+    expected = getattr(
+        round_trip_artifacts["evaluation"],
+        attribute,
+    )
+
+    pd.testing.assert_frame_equal(
+        actual,
+        expected,
+        check_exact=True,
+    )
 
 
 # Gyan
