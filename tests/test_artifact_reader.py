@@ -237,6 +237,28 @@ def round_trip_artifacts(
         },
     }
 
+    artifact_root = tmp_path / "artifacts"
+
+    artifact_dir = save_experiment_artifacts(
+        artifact_root=artifact_root,
+        experiment_name=experiment_name,
+        run_id=run_id,
+        forecasts=forecasts,
+        evaluation=evaluation,
+        metadata=metadata,
+    )
+
+    return {
+        "artifact_root": artifact_root,
+        "experiment_name": experiment_name,
+        "run_id": run_id,
+        "model_id": model_id,
+        "artifact_dir": artifact_dir,
+        "forecasts": forecasts,
+        "evaluation": evaluation,
+        "metadata": metadata,
+    } 
+
 
 # Create a reusable loading helper
 
