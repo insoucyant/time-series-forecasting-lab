@@ -178,11 +178,11 @@ def round_trip_artifacts(
                 periods=20,
                 freq="D",
             ),
-            "Sales": list(range(20)),
+            "sales": list(range(20)),
         }
     )
 
-    datset = ForecastDataset(
+    dataset = ForecastDataset(
         data=data,
         timestamp_col="date",
         target_col="sales",
@@ -225,7 +225,7 @@ def round_trip_artifacts(
         "run_id": run_id,
         "model_id": model_id,
         "dataset": {
-            "frequency": D,
+            "frequency": "D",
             "observations": 20,
         },
         "backtesting": {
@@ -258,7 +258,9 @@ def round_trip_artifacts(
         "evaluation": evaluation,
         "metadata": metadata,
     } 
-
+# Parametrize Fixture -> Seasonal Naive -> Same Integration Tests
+# Parametrize Fixture -> Mean Forecaster -> Same Integration Tests
+# The model_factories dictionary is a small precursor to the **model registry** which is to be implemnetd.
 
 # Create a reusable loading helper
 
@@ -1002,6 +1004,20 @@ def test_artifact_reader_rejects_empty_csv_file(
 """ Can we write an experiment and reconstruct it correctly? """
 #***********************************************************
 
+def test_artifact_round_trip_forecasts(
+    round_trip_artifacts,
+):
+    # Test forecast round-trip equivalence
+
+    result = load_test_artifacts(
+        round_trip_artifacts
+    )
+
+    pd.testing.assert_frame_equal(
+        result.forecasts,
+        round_trip_artifacts["forecasts"],
+        check_exact=True,
+    )
 
 
 
