@@ -1088,7 +1088,40 @@ def test_artifact_round_trip_directory(
         == round_trip_artifacts["artifact_dir"]
     )
 # ********************************************************************************************
+def test_artifact_round_trip_re_evaluation(
+    round_trip_artifacts,
+):
+    # Test whether retrieved forecasts can be evaluated again
 
+    result = load_test_artifacts(
+        round_trip_artifacts
+    )
+
+    recalculated = evaluate_forecasts(
+        result.forecasts
+    )
+
+    for attribute in (
+        "overall",
+        "by_fold",
+        "by_horizon",
+    ):
+
+        actual = getattr(
+            recalculated,
+            attribute,
+        )
+
+        expected = getattr(
+            result.evaluation,
+            attribute,
+        )
+
+        pd.testing.assert_frame_equal(
+            actual,
+            expected,
+            check_exact=True,
+        )
 # ********************************************************************************************
 
 # ********************************************************************************************
