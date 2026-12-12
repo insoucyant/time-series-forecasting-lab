@@ -79,3 +79,17 @@ class DatasetSpec(StrictConfigModel):
 
         return self
 
+class ModelSpec(StrictConfigModel):
+    """Forecasting model identity and hyperparameters."""
+
+    id: str = Field(
+        min_length=1,
+        pattern=r"^[A-Za-z0-9_-]+$",
+    )
+
+    parameters: dict[str, Any] = Field(
+        default_factory=dict,
+    )
+
+
+
