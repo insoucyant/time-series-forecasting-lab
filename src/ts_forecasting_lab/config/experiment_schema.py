@@ -168,6 +168,67 @@ class ReproducibilitySpec(StrictConfigModel):
         ge=0,
     )
 
+class TrackingSpec(StrictConfigModel):
+    """Experiment artifact persistence configuration."""
 
+    artifact_root: str = Field(
+        default="artifacts",
+        min_length=1,
+    )
+
+    enabled: bool = True
+
+    @field_validator("artifact_root")
+    @classmethod
+    def validate_artifact_root(
+        cls,
+        value: str,
+    ) -> str:
+
+        if not value.strip():
+            raise ValueError(
+                "Artifact root must not be blank."
+            )
+
+        return value
+
+class ExperimentConfig(StrictConfigModel):
+    """Root configuration for a forecasting experiment."""
+
+    schema_version: Literal["1.0"]
+
+    experiment: ExperimentSpec
+
+    dataset: DatasetSpec
+
+    models: list[ModelSpec] = Field(
+        min_length=2,
+    )
+
+    backtesting: BacktestingSpec
+
+    evaluation: EvaluationSpec
+
+    reproducibility: ReproducibilitySpec
+
+    tracking: TrackingSpec
+
+    @field_validator("models")
+    @classmethod
+    def validate_unique_models(
+        cls,
+        models: list[ModelSpec],
+    ) -> list[ModelSpec]:
+
+        model_ids = [
+            model.id for model in models
+        ]
+
+        if len(model_ids) != len(set(model_ids)):
+            raise ValueError(
+                "Model identifiers must be unique."
+            )
+
+        return models
 
 
