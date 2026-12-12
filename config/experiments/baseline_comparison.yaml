@@ -14,12 +14,12 @@ dataset:
   target_col: sales
   series_id_col: null
 
-parameters:
-  start_date: "2026-01-01"
-  periods: 20
-  pattern: linear
-  start_value: 0
-  increment: 1
+  parameters:
+    start_date: "2026-01-01"
+    periods: 20
+    pattern: linear
+    start_value: 0
+    increment: 1
 
 models:
   - id: seasonal_naive
