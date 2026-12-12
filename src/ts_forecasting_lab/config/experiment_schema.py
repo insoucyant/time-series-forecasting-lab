@@ -160,7 +160,13 @@ class EvaluationSpec(StrictConfigModel):
         return self
 
 
+class ReproducibilitySpec(StrictConfigModel):
+    """Configuration for experiment reproducibility."""
 
+    random_seed: int = Field(
+        default=42,
+        ge=0,
+    )
 
 
 
