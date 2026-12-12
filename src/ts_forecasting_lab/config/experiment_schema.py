@@ -95,7 +95,7 @@ class ModelSpec(StrictConfigModel):
 class BacktestingSpec(StrictConfigModel):
     """Declarative specification of the backtetsing protocol."""
 
-    startegy: Literal["expanding", "sliding"]
+    strategy: Literal["expanding", "sliding"]
 
     initial_train_size: int = Field(gt=0)
 
@@ -124,6 +124,42 @@ class BacktestingSpec(StrictConfigModel):
         self.to_backtest_config()
 
         return self 
+
+
+class EvaluationSpec(StrictConfigModel):
+    """Evaluation metrics and model ranking policy."""
+
+    metrics: list[
+        Literal["mae", "mse", "rmse", "bias"]
+    ] = "mae"
+
+    @field_validator("metrics")
+    @classmethod
+    def validate_unique_metrics(
+        cls,
+        metrics: list[str]
+    ) -> list[str]:
+
+        if len(metrics) != len(set(metrics)):
+            raise ValueError(
+                "Evaluation metrics must be unique."
+            )
+
+        return metrics
+
+    @classmethod
+    @model_validator(mode="after")
+    def validate_ranking_metric(self) -> EvaluationSpec:
+
+        if self.ranking_metric not in self.metrics:
+            raise ValueError(
+                "Ranking metric must be included "
+                "in evaluation metrics."
+            )
+
+        return self
+
+
 
 
 
