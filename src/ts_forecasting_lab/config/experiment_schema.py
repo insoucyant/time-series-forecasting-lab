@@ -34,16 +34,48 @@ class ExperimentSpec(StrictConfigModel):
 
     description: str = ""
 
-class DatasetSpec(BaseModel):
+class DatasetSpec(StrictConfigModel):
+    """Dataset identity, structure and source parameters."""
 
-    model_config = ConfigDict(
-        extra="forbid",
-        strict=True,
+    id: str = Field(
+        min_length=1,
+        pattern=r"^[A-Za-z0-9_-]+$",
     )
 
-class ModelSpec(BaseModel):
+    source: Literal["synthetic", "csv"]
 
-    model_config = ConfigDict(
-        extra="forbid",
-        strict=True,
+    frequency: str = Field(min_length=1)
+
+    timestamp_col: str = Field(min_length=1)
+
+    target_col: str = Field(min_length=1)
+
+    series_id_col: str | None = None
+
+    parameters: dict[str, Any] = Field(
+        default_factory=dict,
     )
+
+    @model_validator(mode="after")
+    def validate_column_names(self) -> DatasetSpec:
+
+        columns = [
+            self.timestamp_col,
+            self.target_col,
+        ]
+
+        if self.series_id_col is not None:
+            columns.append(self.series_id_col)
+
+        if any(not column.strip() for column in columns):
+            raise ValueError(
+                "Dataset column names must not be blank."
+            )
+
+        if len(columns) != len(set(columns)):
+            raise ValueError(
+                "Dataset column names must be distinct."
+            )
+
+        return self
+
