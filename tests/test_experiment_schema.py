@@ -25,13 +25,16 @@ from ts_forecasting_lab.backtesting.splitter import (
 # Create a Reusbale Fixture
 
 @pytest.fixture
-def valid_experiemt_config() -> dict:
-    """Return  a valid experiment configuration dictionary."""
+def valid_experiment_config() -> dict:
+    """Return a valid experiment configuration dictionary."""
 
     return {
-        "schema_version":{},
-        "experiment":{},
-        "dataset":{
+        "schema_version": "1.0",
+        "experiment": {
+            "name": "baseline_comparison",
+            "description": "Compare baseline models.",
+        },
+        "dataset": {
             "id": "synthetic_daily",
             "source": "synthetic",
             "frequency": "D",
@@ -46,26 +49,26 @@ def valid_experiemt_config() -> dict:
                 "increment": 1,
             },
         },
-        "models":{
+        "models": [
             {
                 "id": "seasonal_naive",
                 "parameters": {
-                    "season_length": 1
+                    "season_length": 1,
                 },
             },
             {
                 "id": "mean",
                 "parameters": {},
-            }
-        },
-        "backtesting":{
+            },
+        ],
+        "backtesting": {
             "strategy": "expanding",
             "initial_train_size": 10,
             "horizon": 3,
             "step": 3,
             "gap": 0,
         },
-        "evaluation":{
+        "evaluation": {
             "metrics": [
                 "mae",
                 "mse",
@@ -74,16 +77,18 @@ def valid_experiemt_config() -> dict:
             ],
             "ranking_metric": "mae",
         },
-        "reproducibility":{
+        "reproducibility": {
             "random_seed": 42,
         },
-        "tracking":{
+        "tracking": {
             "artifact_root": "artifacts",
-            "enabled": True, 
+            "enabled": True,
         },
     }
 
-
+#********************************************************************
+# Category A tests: valid Configuration and Defaults
+#********************************************************************
 def test_valid_experiment_spec():
     # Valid Experiment Specification 
 
@@ -232,10 +237,174 @@ def test_tracking_default_values():
     assert spec.enabled is True
 
 
+# The following test verifies 'hierarchical schema composition'
+# We are checking not only the values but also whether Pydantic has constructed the correct 
+# nested object types.
+def test_valid_complete_experiment_config(
+        valid_experiment_config,
+):
+    # Complete configuration schema
+
+    config = ExperimentConfig.model_validate(
+        valid_experiment_config
+    )
+
+    assert isinstance(config, ExperimentConfig)
+
+    assert config.schema_version == "1.0"
+
+    assert isinstance(config.experiment, ExperimentSpec)
+    assert isinstance(config.dataset, DatasetSpec)
+    assert isinstance(config.backtesting, BacktestingSpec)
+    assert isinstance(config.evaluation, EvaluationSpec)
+    assert isinstance(
+        config.reproducibility,
+        ReproducibilitySpec,
+    )
+    assert isinstance(config.tracking, TrackingSpec)
+
+    assert len(config.models) == 2
+
+    assert all(
+        isinstance(model, ModelSpec)
+        for model in config.models
+    )
+
+    assert config.experiment.name == "baseline_comparison"
+    assert config.dataset.id == "synthetic_daily"
+    assert config.backtesting.horizon == 3
+    assert config.evaluation.ranking_metric == "mae"
+    assert config.reproducibility.random_seed == 42
+
+    assert [model.id for model in config.models] == [
+        "seasonal_naive",
+        "mean",
+    ]
+
+
+#********************************************************************
+""" 
+Category B tests: Required Fields, Types and Structural validation
+---------------------------------------------------------------------
+| Validation Level | Examples of an Invalid Input |
+---------------------------------------------------
+| Structural Validation | 'models' supplied as dictionary instead of list |
+| Required field validation | 'horizon' omitted |
+| Type Validation | "10" supplied instead of integet 10 |
+| Unknown field Validation | 'horzion' instead of 'horizon' |
+| Constraint Validation | horizon = -1 | Catgeory C
+| Cross-field Validation | Ranking metric absent from evaluation metrics | 
+| Domain Validation | Sliding window size incompatible with initial training size | Ctaegory D
+"""
+#********************************************************************
+
+@pytest.mark.parametrize(
+        "field_name",
+        [
+            "schema_version",
+            "experiment",
+            "dataset",
+            "models",
+            "backtesting",
+            "evaluation",
+            "reproducibility",
+            "tracking",
+        ],
+)
+def test_missing_required_root_field(
+    valid_experiment_config,
+    field_name,
+):
+    # Missing required root field
+
+    del valid_experiment_config[field_name]
+
+    with pytest.raises(ValidationError) as exc_info: 
+        # Capture the exception to inspect its contents
+        # Pydantic provides structured error information
+        #ExceptionInspection #StructuredErrorReporting #PreciseAssertions
+        ExperimentConfig.model_validate(
+            valid_experiment_config
+        )
+
+    errors = exc_info.value.errors()
+
+    assert any(
+        error["type"] == "missing"
+        and error["loc"] == (field_name,)
+        for error in errors
+    )
 
 
 
 
+
+# The **hierarchical error location*
+# To identify precisely where a validation failure occurs within a nested configuration
+@pytest.mark.parametrize(
+        "section, field_name",
+        [
+            ("experiment", "name"),
+            ("dataset", "id"),
+            ("dataset", "source"),
+            ("dataset", "frequency"),
+            ("dataset", "timestamp_col"),
+            ("dataset", "target_col"),
+            ("backtesting", "strategy"),
+            ("backtesting", "initial_train_size"),
+            ("backtesting", "horizon"),
+            ("evaluation", "metrics"),
+        ],
+)
+def test_missing_required_nested_field(
+    valid_experiment_config,
+    section,
+    field_name,
+):
+    del valid_experiment_config[section][field_name]
+
+    with pytest.raises(ValidationError) as exc_info:
+
+        ExperimentConfig.model_validate(
+            valid_experiment_config
+        )
+
+        errors = exc_info.value.errors()
+
+        assert any(
+            error["type"] == "missing"
+            and error.loc == (section, field_name)
+            for error in errors
+        )
+
+
+
+
+
+
+#********************************************************************
+# Category C tests: Constraints and Boundary Values
+#********************************************************************
+
+
+
+
+#********************************************************************
+# Category D tests: Cross-field and domain validation
+#********************************************************************
+
+
+
+
+
+#********************************************************************
+# Category E tests: Reader and filesystem errors
+#********************************************************************
+
+
+#********************************************************************
+# Category F tests: End-to-end configuration loading
+#********************************************************************
 
 
 
