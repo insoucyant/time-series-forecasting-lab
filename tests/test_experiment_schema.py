@@ -213,9 +213,15 @@ def test_evaluation_default_ranking_metric():
 
     assert spec.ranking_metric == "mae"
 
-    
 
 
+def test_reproducibility_default_values():
+
+    # Reproducibility of default values
+
+    spec = ReproducibilitySpec()
+
+    assert spec.random_seed == 42
 
 
 
