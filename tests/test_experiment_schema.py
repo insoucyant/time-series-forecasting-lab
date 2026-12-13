@@ -137,6 +137,19 @@ def test_dataset_default_values():
     assert spec.series_id_col is None
     assert spec.parameters == {}
 
+def test_valid_model_spec():
+    # Valid Model Specifcation
+
+    spec = ModelSpec(
+        id="seasonal_naive",
+        parameters={"season_length": 1},
+    )
+
+    assert spec.id == "seasonal_naive"
+    assert spec.parameters == {"season_length": 1}
+
+
+
 
 
 
