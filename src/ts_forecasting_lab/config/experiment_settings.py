@@ -15,7 +15,7 @@ def load_experiment_config(
 ) -> ExperimentConfig:
     """Load and validate an experiment configuration."""
 
-    path = Path(config_path)
+    path = Path(config_path) # Input Normalization
 
     raw_config = load_yaml_config(path)
 
