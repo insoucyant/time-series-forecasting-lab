@@ -96,6 +96,17 @@ def test_valid_experiment_spec():
     assert spec.description == "Baseline experiment"
 
 
+def test_experiment_description_default():
+    # Default experiment description
+    spec = ExperimentSpec(
+        name="baseline_comparison",
+    )
+
+    assert spec.description == ""
+
+    
+
+
 
 
 
