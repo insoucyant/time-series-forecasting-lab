@@ -131,13 +131,17 @@ class EvaluationSpec(StrictConfigModel):
 
     metrics: list[
         Literal["mae", "mse", "rmse", "bias"]
+    ] = Field(min_length=1)
+
+    ranking_metric: Literal[
+        "mae", "mse", "rmse"
     ] = "mae"
 
     @field_validator("metrics")
     @classmethod
     def validate_unique_metrics(
         cls,
-        metrics: list[str]
+        metrics: list[str],
     ) -> list[str]:
 
         if len(metrics) != len(set(metrics)):
@@ -147,7 +151,6 @@ class EvaluationSpec(StrictConfigModel):
 
         return metrics
 
-    @classmethod
     @model_validator(mode="after")
     def validate_ranking_metric(self) -> EvaluationSpec:
 
