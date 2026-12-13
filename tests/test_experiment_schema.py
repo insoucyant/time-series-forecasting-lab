@@ -120,8 +120,22 @@ def test_valid_dataset_spec():
     assert spec.source == "synthetic"
     assert spec.frequency == "D"
     assert spec.timestamp_col == "date"
-    assert spec.target_col == "Sales"
+    assert spec.target_col == "sales"
     assert spec.parameters == {"periods": 20}
+
+def test_dataset_default_values():
+    # Dataset Default Values
+
+    spec = DatasetSpec(
+        id="synthetic_daily",
+        source="synthetic",
+        frequency="D",
+        timestamp_col="date",
+        target_col="sales"
+    )
+
+    assert spec.series_id_col is None
+    assert spec.parameters == {}
 
 
 
