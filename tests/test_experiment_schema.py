@@ -379,7 +379,26 @@ def test_missing_required_nested_field(
 
 
 
+def test_missing_model_identifier(
+        valid_experiment_config,
+):
+    # 
 
+    del valid_experiment_config["models"][0]["id"]
+
+    with pytest.raises(ValidationError) as exc_info:
+
+        ExperimentConfig.model_validate(
+            valid_experiment_config
+        )
+
+        errors = exc_info.value.errors()
+
+        assert any(
+            error["type"] == "missing"
+            and error["loc"] == ("models", 0 , "id")
+            for error in errors
+        )
 
 
 #********************************************************************
