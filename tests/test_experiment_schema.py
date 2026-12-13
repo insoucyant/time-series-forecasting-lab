@@ -483,6 +483,46 @@ def test_backtesting_strict_integer_validation(
         and error["loc"] == ("initial_train_size",)
         for error in errors
     )
+# Although Python treats bool as a subclass of int, 
+# Pydantic's strict integer validation rejects Boolean values.
+
+
+
+
+#Invalid structural types
+@pytest.mark.parametrize(
+    "field_name, invalid_value, error_type",
+    [
+        ("models", {}, "list_type"),
+        ("models", "mean", "list_type"),
+        ("dataset", [], "model_type"),
+        ("backtesting", [], "model_type"),
+        ("evaluation", "mae", "model_type"),
+    ],
+)
+def test_invalid_root_structure(
+    valid_experiment_config,
+    field_name,
+    invalid_value,
+    error_type,
+):
+
+    valid_experiment_config[field_name] = invalid_value
+
+    with pytest.raises(ValidationError) as exc_info:
+
+        ExperimentConfig.model_validate(
+            valid_experiment_config
+        )
+
+    errors = exc_info.value.errors()
+
+    assert any(
+        error["type"] == error_type
+        and error["loc"] == (field_name,)
+        for error in errors
+    )
+
 
 #********************************************************************
 # Category C tests: Constraints and Boundary Values
