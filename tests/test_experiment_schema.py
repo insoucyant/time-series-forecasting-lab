@@ -104,7 +104,25 @@ def test_experiment_description_default():
 
     assert spec.description == ""
 
-    
+def test_valid_dataset_spec():
+    # Valid dataset specification
+
+    spec = DatasetSpec(
+        id="synthetic_daily",
+        source="synthetic",
+        frequency="D",
+        timestamp_col="date",
+        target_col="sales",
+        parameters={"periods": 20},
+    )
+
+    assert spec.id == "synthetic_daily"
+    assert spec.source == "synthetic"
+    assert spec.frequency == "D"
+    assert spec.timestamp_col == "date"
+    assert spec.target_col == "Sales"
+    assert spec.parameters == {"periods": 20}
+
 
 
 
