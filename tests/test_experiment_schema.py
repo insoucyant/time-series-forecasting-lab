@@ -420,6 +420,42 @@ def test_unknown_root_field(
         and error["loc"] == ("unexpected",)
         for error in errors
     )
+
+
+# The following verifies that our common validation policy applies consistently across nested schemas
+@pytest.mark.parametrize(
+    "section",
+    [
+        "experiment",
+        "dataset",
+        "backtesting",
+        "evaluation",
+        "reproducibility",
+        "tracking",
+    ],
+)
+def test_unknown_nested_field(
+    valid_experiment_config,
+    section,
+):
+    valid_experiment_config[section]["unexpected"] = True 
+
+    with pytest.raises(ValidationError) as exc_info:
+
+        ExperimentConfig.model_validate(
+            valid_experiment_config
+        )
+
+    errors = exc_info.value.errors()
+
+    assert any(
+        error["type"] == "extra_forbidden"
+        and error["loc"] == (section, "unexpected")
+        for error in errors
+    )
+
+
+
 #********************************************************************
 # Category C tests: Constraints and Boundary Values
 #********************************************************************
