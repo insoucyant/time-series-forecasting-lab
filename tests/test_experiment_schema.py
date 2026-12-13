@@ -160,7 +160,21 @@ def test_model_parameters_are_independent():
     assert first.parameters == {"example": 10}
     assert second.parameters == {}
 
-    
+def test_backtesting_default_values():
+
+    # Backtesting default values
+
+    spec = BacktestingSpec(
+        strategy="expanding",
+        initial_train_size=10,
+        horizon=3,
+    )
+
+    assert spec.step == 1
+    assert spec.gap == 0
+    assert spec.window_size is None
+
+
 
 
 
