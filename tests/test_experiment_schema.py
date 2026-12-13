@@ -506,6 +506,7 @@ def test_invalid_root_structure(
     invalid_value,
     error_type,
 ):
+    # test whether the overall **configuration hierarchy** conforms to our declared schema.
 
     valid_experiment_config[field_name] = invalid_value
 
@@ -522,8 +523,15 @@ def test_invalid_root_structure(
         and error["loc"] == (field_name,)
         for error in errors
     )
-
-
+# **Type Coercion**: Automatically converting a value from one type into another.
+# **Strict Type Validation**: Rejecting values that do not conform to teh required type rtaher than coercing them.
+# **Negative Testing**: Verifycing that a system correctly rejects invalid inputs.
+# **Precise Assertion**: An assertion that verifies the specific expected behaviour or failure rather than a broad outcome.
+# **Parametrized Testing**: Executing the same logic independently with multiple sets of input values.
+# **Data driven Testing**:Separating test inputs from test logic so that multiple cases can reuse teh same logic.
+# **Exception Inspection**: Examining teh contents and attributes of a captured exception.
+# **Structured Error Reporting**: Representing errors using machine-readable fields such as type, location and message.
+# **Hierarchy Error Location**: A path identifying the exact location of an error wthin nested data.
 #********************************************************************
 # Category C tests: Constraints and Boundary Values
 #********************************************************************
