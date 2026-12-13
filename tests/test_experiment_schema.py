@@ -22,6 +22,80 @@ from ts_forecasting_lab.backtesting.splitter import (
 )
 
 
+# Create a Reusbale Fixture
+
+@pytest.fixture
+def valid_experiemt_config() -> dict:
+    """Return  a valid experiment configuration dictionary."""
+
+    return {
+        "schema_version":{},
+        "experiment":{},
+        "dataset":{
+            "id": "synthetic_daily",
+            "source": "synthetic",
+            "frequency": "D",
+            "timestamp_col": "date",
+            "target_col": "sales",
+            "series_id_col": None,
+            "parameters": {
+                "start_date": "2026-01-01",
+                "periods": 20,
+                "pattern": "linear",
+                "start_value": 0,
+                "increment": 1,
+            },
+        },
+        "models":{
+            {
+                "id": "seasonal_naive",
+                "parameters": {
+                    "season_length": 1
+                },
+            },
+            {
+                "id": "mean",
+                "parameters": {},
+            }
+        },
+        "backtesting":{
+            "strategy": "expanding",
+            "initial_train_size": 10,
+            "horizon": 3,
+            "step": 3,
+            "gap": 0,
+        },
+        "evaluation":{
+            "metrics": [
+                "mae",
+                "mse",
+                "rmse",
+                "bias",
+            ],
+            "ranking_metric": "mae",
+        },
+        "reproducibility":{
+            "random_seed": 42,
+        },
+        "tracking":{
+            "artifact_root": "artifacts",
+            "enabled": True, 
+        },
+    }
+
+
+def test_valid_experiment_spec():
+    # Valid Experiment Specification 
+
+    spec = ExperimentSpec(
+        name="baseline_comparison",
+        description="Baseline experiment",
+    )
+
+    assert spec.name == "baseline_comparison"
+    assert spec.description == "Baseline experiment"
+
+
 
 
 
