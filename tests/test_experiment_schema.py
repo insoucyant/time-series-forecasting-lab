@@ -401,6 +401,25 @@ def test_missing_model_identifier(
         )
 
 
+# The following verfies teh inherited validation policy: extra="forbid"
+def test_unknown_root_field(
+        valid_experiment_config,
+):
+    valid_experiment_config["unexpected"] = True
+
+    with pytest.raises(ValidationError) as exc_info:
+
+        ExperimentConfig.model_validate(
+            valid_experiment_config
+        )
+
+    errors = exc_info.value.errors()
+
+    assert any(
+        error["type"] == "extra_forbidden"
+        and error["loc"] == ("unexpected",)
+        for error in errors
+    )
 #********************************************************************
 # Category C tests: Constraints and Boundary Values
 #********************************************************************
