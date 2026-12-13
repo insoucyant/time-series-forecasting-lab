@@ -455,6 +455,34 @@ def test_unknown_nested_field(
     )
 
 
+@pytest.mark.parametrize(
+        "invalid_value",
+        [
+            "10",
+            10.0,
+            True,
+            None,
+        ],
+)
+def test_backtesting_strict_integer_validation(
+    invalid_value
+):
+
+    with pytest.raises(ValidationError) as exc_info:
+
+        BacktestingSpec(
+            strategy="expanding",
+            initial_train_size=invalid_value,
+            horizon=3
+        )
+
+    errors = exc_info.value.errors()
+
+    assert any(
+        error["type"] == "int_type"
+        and error["loc"] == ("initial_train_size",)
+        for error in errors
+    )
 
 #********************************************************************
 # Category C tests: Constraints and Boundary Values
