@@ -176,6 +176,11 @@ def test_backtesting_default_values():
 
 def test_backtesting_conversion():
     # Conversion to the existing engine contract 
+    # Adapter Contract Test
+    # We are checking that our configuration representation is correctly converted into tthe 
+    # existing domain represenation without losin information.
+    # Because BacktestConfig is a dataclass, its generally equality method allows us to comapre
+    # the field values of two instances directly.
 
     spec = BacktestingSpec(
         strategy="expanding",
@@ -199,7 +204,18 @@ def test_backtesting_conversion():
     assert isinstance(result, BacktestConfig)
     assert result == expected
 
+
+def test_evaluation_default_ranking_metric():
+
+    spec = EvaluationSpec(
+        metrics=["mae", "mse", "rmse", "bias"],
+    )
+
+    assert spec.ranking_metric == "mae"
+
     
+
+
 
 
 
