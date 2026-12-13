@@ -149,6 +149,19 @@ def test_valid_model_spec():
     assert spec.parameters == {"season_length": 1}
 
 
+def test_model_parameters_are_independent():
+    # Model parameters state isolation
+
+    first = ModelSpec(id="mean")
+    second = ModelSpec(id="mean")
+
+    first.parameters["example"] = 10
+
+    assert first.parameters == {"example": 10}
+    assert second.parameters == {}
+
+    
+
 
 
 
