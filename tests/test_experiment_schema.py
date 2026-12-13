@@ -217,11 +217,19 @@ def test_evaluation_default_ranking_metric():
 
 def test_reproducibility_default_values():
 
-    # Reproducibility of default values
+    # Reproducibility default values
 
     spec = ReproducibilitySpec()
 
     assert spec.random_seed == 42
+
+def test_tracking_default_values():
+    # Tracking Default Values
+
+    spec = TrackingSpec()
+
+    assert spec.artifact_root == "artifacts"
+    assert spec.enabled is True
 
 
 
