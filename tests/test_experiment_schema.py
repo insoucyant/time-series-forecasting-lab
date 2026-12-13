@@ -174,6 +174,33 @@ def test_backtesting_default_values():
     assert spec.gap == 0
     assert spec.window_size is None
 
+def test_backtesting_conversion():
+    # Conversion to the existing engine contract 
+
+    spec = BacktestingSpec(
+        strategy="expanding",
+        initial_train_size=10,
+        horizon=3,
+        step=3,
+        gap=0,
+    )
+
+    result = spec.to_backtest_config()
+
+    expected = BacktestConfig(
+        strategy="expanding",
+        initial_train_size=10,
+        horizon=3,
+        step=3,
+        gap=0,
+        window_size=None,
+    )
+
+    assert isinstance(result, BacktestConfig)
+    assert result == expected
+
+    
+
 
 
 
