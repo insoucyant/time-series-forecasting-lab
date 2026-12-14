@@ -570,6 +570,7 @@ def test_invalid_experiment_identifier(
 
 # C2: Valid Experiment Identifiers
 # We must also verify that the schema does not become unnecessarily restrictive
+# "a" represents the minimum permittes string length. This is **Positive Boundary Testing**.
 @pytest.mark.parametrize(
     "valid_name",
     [
@@ -588,7 +589,37 @@ def test_valid_experiment_identifier(
     assert spec.name == valid_name
 
 
+# C3: Unsupported DataSet Source
+# Our dataset scheam declares:- source: Literal["synthetic", "csv"]
+# This creates a closed set of permissable values.
+@pytest.mark.parametrize(
+    "invalid_source",
+    [
+        "database",
+        "SYNTHETIC",
+        "",
+    ],
+)
+def test_invalid_dataset_source(
+    invalid_source,
+):
+    with pytest.raises(ValidationError) as exc_info:
 
+        DatasetSpec(
+            id="synthetic_daily",
+            source=invalid_source,
+            frequency="D",
+            timestamp_col="date",
+            target_col="sales",
+        )
+
+        errors = exc_info.value.errors()
+
+        assert any(
+            error["loc"] == ("source",)
+            and error["type"] == "literal_error" 
+            for error in errors
+        )
 #********************************************************************
 # Category D tests: Cross-field and domain validation
 #********************************************************************
