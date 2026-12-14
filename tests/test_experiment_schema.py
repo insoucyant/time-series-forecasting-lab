@@ -622,6 +622,73 @@ def test_invalid_dataset_source(
             and error["type"] == "literal_error" 
             for error in errors
         )
+
+# C4: Invalid Numerical Backtetsing Constraints
+@pytest.mark.parametrize(
+    "field_name, invalid_value, error_type",
+    [
+        ("initial_train_size", 0, "greater_than"),
+        ("initial_train_size", -1, "greater_than"),
+        ("horizon", 0, "greater_than"),
+        ("horizon", -1, "greater_than"),
+        ("step", 0, "greater_than"),
+        ("step", -1, "greater_than"),
+        ("gap", -1, "greater_than_equal"),
+        ("window_size", 0, "greater_than"),
+        ("window_size", -1, "greater_than"),
+    ],
+)
+def test_valid_backtesting_constraints(
+    field_name,
+    invalid_value,
+    error_type,
+):  
+    #1. We construct a known good input
+    parameters = {
+        "strategy": "expanding",
+        "intial_train_size": 10,
+        "horizon": 3,
+        "step": 1,
+        "gap": 0,
+        "window_size": None,
+    }
+
+    #2.Then we deliberately introduce exactly one invalid value.
+    # **Single Variable Perturbation** Helps us attribute validation failure to a specific change.
+    parameters[field_name] = invalid_value 
+
+    with pytest.raises(ValidationError) as exc_info:
+
+        # **Keyword Argument Unpacking**
+        BacktestingSpec(**parameters) #3. We unpack the dictionary into keyword arguments.
+
+    errors = exc_info.value.errors()
+    print(errors)
+
+    assert any(
+        error["loc"] == (field_name,)
+        and error["type"] == error_type
+        for error in errors
+    )
+# (field_name) is a str Python type
+# (field_name, ) is a tuple Python type
+
+
+# C5: Minimum Valid Backtesting Values
+def test_minimum_valid_backtesting_values():
+
+    spec = BacktestingSpec(
+        strategy="expanding",
+        initial_train_size=1,
+        horizon=1,
+        step=1,
+        gap=0,
+    )
+
+    assert spec.initial_train_size == 1
+    assert spec.horizon == 1
+    assert spec.step == 1
+    assert spec.gap == 0
 #********************************************************************
 # Category D tests: Cross-field and domain validation
 #********************************************************************
