@@ -727,6 +727,38 @@ def test_random_seed_boundary(
             and error["type"] == "greater_than_equal"
             for error in exc_info.value.errors()
         )
+
+# C7: Unsupported Schema Version
+
+@pytest.mark.parametrize(
+    "invalid_version",
+    [
+        "0.9",
+        "1.1",
+        "2.0",
+        "",
+    ],
+)
+def test_unsupported_schema_version(
+    valid_experiment_config,
+    invalid_version,
+):
+
+    valid_experiment_config[
+        "schema_version"
+    ] = invalid_version
+
+    with pytest.raises(ValidationError) as exc_info:
+
+        ExperimentConfig.model_validate(
+            valid_experiment_config
+        )
+
+    assert any(
+        error["loc"] == ("schema_version",)
+        and error["type"] == "literal_error"
+        for error in exc_info.value.errors()
+    )
 #********************************************************************
 # Category D tests: Cross-field and domain validation
 #********************************************************************
