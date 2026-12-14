@@ -537,6 +537,9 @@ def test_invalid_root_structure(
 # Category C tests: Constraints and Boundary Values
 #********************************************************************
 # C1. Invalid Experiment Identifiers
+# This verifies both the minimum length constraint and the allowed character pattern.
+# Restricting identifiers also contributes to defensive programming becuase experiment names 
+# will eventually become components of artifact directory path.
 @pytest.mark.parametrize(
     "invalid_name",
     [
@@ -563,6 +566,26 @@ def test_invalid_experiment_identifier(
         )
         for error in errors
     )
+
+
+# C2: Valid Experiment Identifiers
+# We must also verify that the schema does not become unnecessarily restrictive
+@pytest.mark.parametrize(
+    "valid_name",
+    [
+        "a",
+        "baseline_comparison",
+        "experiment-01",
+        "Experiemt2026",
+        "123",
+    ],
+)
+def test_valid_experiment_identifier(
+    valid_name
+):
+    spec = ExperimentSpec(name=valid_name)
+
+    assert spec.name == valid_name
 
 
 
