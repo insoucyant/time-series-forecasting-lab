@@ -532,10 +532,37 @@ def test_invalid_root_structure(
 # **Exception Inspection**: Examining teh contents and attributes of a captured exception.
 # **Structured Error Reporting**: Representing errors using machine-readable fields such as type, location and message.
 # **Hierarchy Error Location**: A path identifying the exact location of an error wthin nested data.
+# **Boundary Value Analysis** Testin values at and immediately around teh limits of an acceptable input domain.
 #********************************************************************
 # Category C tests: Constraints and Boundary Values
 #********************************************************************
+# C1. Invalid Experiment Identifiers
+@pytest.mark.parametrize(
+    "invalid_name",
+    [
+        "",
+        "baseline comparison",
+        "../outside",
+        "experiment/run",
+        "experiment@1",
+    ],
+)
+def test_invalid_experiment_identifier(
+    invalid_name,
+):
+    with pytest.raises(ValidationError) as exc_info:
 
+        ExperimentSpec(name=invalid_name)
+
+    errors = exc_info.value.errors()
+    assert any(
+        error["loc"] == ("name",)
+        and error["type"] in (
+            "string_too_short",
+            "string_pattern_mismatch",
+        )
+        for error in errors
+    )
 
 
 
