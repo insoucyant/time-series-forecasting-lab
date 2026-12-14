@@ -689,6 +689,44 @@ def test_minimum_valid_backtesting_values():
     assert spec.horizon == 1
     assert spec.step == 1
     assert spec.gap == 0
+
+
+# C6: Random Seed Boundaries
+
+@pytest.mark.parametrize(
+    "seed, is_valid",
+    [
+        (-1, False),
+        (0, True),
+        (1, True),
+    ],
+)
+def test_random_seed_boundary(
+    seed,
+    is_valid,
+):
+
+    if is_valid:
+
+        spec = ReproducibilitySpec(
+            random_seed=seed,
+        )
+
+        assert spec.random_seed == seed
+
+    else:
+
+        with pytest.raises(ValidationError) as exc_info:
+
+            ReproducibilitySpec(
+                random_seed=seed,
+            )
+
+        assert any(
+            error["loc"] == ("random_seed",)
+            and error["type"] == "greater_than_equal"
+            for error in exc_info.value.errors()
+        )
 #********************************************************************
 # Category D tests: Cross-field and domain validation
 #********************************************************************
