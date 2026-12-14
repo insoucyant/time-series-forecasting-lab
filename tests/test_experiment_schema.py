@@ -592,6 +592,8 @@ def test_valid_experiment_identifier(
 # C3: Unsupported DataSet Source
 # Our dataset scheam declares:- source: Literal["synthetic", "csv"]
 # This creates a closed set of permissable values.
+# The technical concept here is a **Closed Value Domain**.
+# The schema explicitly enumerates permitted values rather than accepting arbitrary strings.
 @pytest.mark.parametrize(
     "invalid_source",
     [
