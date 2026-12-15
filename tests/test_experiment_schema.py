@@ -896,6 +896,27 @@ def test_duplicate_evaluation_metrics():
             ranking_metric="mae",
         )
 
+# D6: Ranking metric not included in evaluation metric
+@pytest.mark.parametrize(
+        "metrics, ranking_metric",
+        [
+            (["mae"], "rmse"),
+            (["rmse"],"mae"),
+            (["bias"],"mse"),
+        ],
+)
+def test_ranking_metric_not_in_metrics(
+    metrics,
+    ranking_metric,
+):
+    with pytest.raises(
+        ValidationError,
+        match="Ranking metric must be included",
+    ):
+        EvaluationSpec(
+            metrics=metrics,
+            ranking_metric=ranking_metric,
+        )
 
 # **Fault Isolation**: Identifying the specific component responsible for a failure
 # **Validation Delegation**: One component relying on another to enforce domain rules.
