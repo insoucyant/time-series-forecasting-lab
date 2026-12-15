@@ -934,7 +934,34 @@ def test_duplicate_model_identifiers(
         ExperimentConfig.model_validate(
             valid_experiment_config
         )
-        
+# Idenitity Integrity is tested above.   
+
+# D8: Insufficient Models for Comparison
+
+@pytest.mark.parametrize(
+    "model_count",
+    [0,1],
+)   
+def test_insufficient_models_for_comparison(
+    valid_experiment_config,
+    model_count,
+):
+    valid_experiment_config["models"] = (
+        valid_experiment_config["models"][:model_count]
+    )
+
+    with pytest.raises(ValidationError) as exc_info:
+        ExperimentConfig.model_validate(
+            valid_experiment_config
+        )
+
+    errors = exc_info.value.errors()
+
+    assert any(
+        error["loc"] == ("models",)
+        and error["type"] == "too_short"
+        for error in errors
+    )
 
 # **Fault Isolation**: Identifying the specific component responsible for a failure
 # **Validation Delegation**: One component relying on another to enforce domain rules.
