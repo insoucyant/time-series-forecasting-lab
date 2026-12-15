@@ -853,6 +853,36 @@ def test_duplicate_dataset_columns(
             target_col=target_col,
             series_id_col=series_id_col,
         )
+
+# D4: Blank Dataset Column Names
+@pytest.mark.parametrize(
+    "field_name",
+    [
+        "timestamp_col",
+        "target_col",
+        "series_id_col",
+    ],
+)
+def test_blank_dataset_column_names(
+    field_name,
+):
+    parameters = {
+        "id": "synthetic_daily",
+        "source": "synthetic",
+        "frequency": "D",
+        "timestamp_col": "date",
+        "target_col": "sales",
+        "series_id_col": "series",
+    }
+
+    parameters[field_name] = "   "
+
+    with pytest.raises(
+        ValidationError,
+        match="Dataset column names must not be blank",
+    ):
+        DatasetSpec(**parameters)
+    
 # **Fault Isolation**: Identifying the specific component responsible for a failure
 # **Validation Delegation**: One component relying on another to enforce domain rules.
 # **Layer-wise Debugging**: Independently verifyng components before investigating their interactions.
