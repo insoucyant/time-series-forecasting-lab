@@ -824,6 +824,35 @@ def test_valid_sliding_backtesting_spec():
     assert result.horizon==3
     assert result.step==2
     assert result.window_size==10
+
+# D3: Duplicate DataSet Column Names
+@pytest.mark.parametrize(
+    "timestamp_col, target_col, series_id_col",
+    [
+        ("date","date", None),
+        ("date", "sales", "date"),
+        ("date", "sales", "sales"),
+        ("date", "date", "date"),
+    ],
+)
+def test_duplicate_dataset_columns(
+    timestamp_col,
+    target_col,
+    series_id_col,
+):
+    with pytest.raises(
+        ValidationError,
+        match="Dataset column names must be distinct",
+    ):
+
+        DatasetSpec(
+            id="syththetic_daily",
+            source="synthetic",
+            frequency="D",
+            timestamp_col=timestamp_col,
+            target_col=target_col,
+            series_id_col=series_id_col,
+        )
 # **Fault Isolation**: Identifying the specific component responsible for a failure
 # **Validation Delegation**: One component relying on another to enforce domain rules.
 # **Layer-wise Debugging**: Independently verifyng components before investigating their interactions.
