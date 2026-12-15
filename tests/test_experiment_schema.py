@@ -762,11 +762,72 @@ def test_unsupported_schema_version(
 #********************************************************************
 # Category D tests: Cross-field and domain validation
 #********************************************************************
+"""
+| Concept | Meaning |
+|---|---|
+| Local Validity | An individual field satisfies its constraints. |
+| Global Consistency | All relevant fields collectively satisfy the system's rules. |
+| Domain Invariant | A condtion that must hold for a valid domain object. |
+| Semantic Validation | Checking the meaning and relationships of values, beyond their type and structure.|
+| Constraint Delegation |  Assigning validation responsibility to the component that owns teh underlying rule. |
+| Single Source of Truth | Maintaining an authoratative definition of a business or domain rule. |
+"""
 
 
+# D1: Invalid Backtetsing relationships
+@pytest.mark.parametrize(
+    "strategy, window_size",
+    [
+        ("sliding", None),
+        ("sliding", 5),
+        ("sliding", 15),
+        ("expanding", 10),
+    ],
+)
+def test_invalid_backtesting_relationships(
+    strategy,
+    window_size,
+):
+
+    with pytest.raises(ValidationError) as exc_info:
+
+        BacktestingSpec(
+            strategy=strategy,
+            initial_train_size=10,
+            horizon=3,
+            window_size=window_size,
+        )
+
+    assert any(
+        error["loc"] == ()
+        and error["type"] == "value_error"
+        for error in exc_info.value.errors()
+    )
 
 
+# D2. Valid Sliding Window Configuration
+def test_valid_sliding_backtesting_spec():
 
+    spec = BacktestingSpec(
+        strategy="sliding",
+        initial_train_size=10,
+        horizon=3,
+        step=2,
+        window_size=10,
+    )
+
+    result = spec.to_backtest_config()
+
+    assert isinstance(result, BacktestConfig)
+    assert result.strategy=="sliding"
+    assert result.initial_train_size==10
+    assert result.horizon==3
+    assert result.step==2
+    assert result.window_size==10
+# **Fault Isolation**: Identifying the specific component responsible for a failure
+# **Validation Delegation**: One component relying on another to enforce domain rules.
+# **Layer-wise Debugging**: Independently verifyng components before investigating their interactions.
+# **Silent Failure**: An invalid inout being accepted without an appropriate error.
 #********************************************************************
 # Category E tests: Reader and filesystem errors
 #********************************************************************

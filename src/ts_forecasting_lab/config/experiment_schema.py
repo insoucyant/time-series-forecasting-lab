@@ -91,39 +91,30 @@ class ModelSpec(StrictConfigModel):
         default_factory=dict,
     )
 
-
+  
 class BacktestingSpec(StrictConfigModel):
     """Declarative specification of the backtetsing protocol."""
-
     strategy: Literal["expanding", "sliding"]
-
     initial_train_size: int = Field(gt=0)
-
     horizon: int = Field(gt=0)
-
     step: int = Field(default=1, gt=0)
-
     gap: int = Field(default=0, ge=0)
-
-    window_size: int | None = Field(
-        default=None,
-        gt=0,
-    )
+    window_size: int | None = Field(default=None, gt=0)
 
     def to_backtest_config(self) -> BacktestConfig:
-        """Convert specification into an engine contract."""
 
-        return BacktestConfig(
-            **self.model_dump()
-        )
+        return BacktestConfig(**self.model_dump())
 
-    @classmethod
     @model_validator(mode="after")
-    def validate_backtesting_contract(self) -> BacktestingSpec:
+    def validate_backtesting_contract(
+        self,
+    ) -> BacktestingSpec:
 
         self.to_backtest_config()
 
-        return self 
+        return self
+# self.to_backtest_config --> Retrieves a bound method object
+# self.to_backtest_config() --> Executes the method
 
 
 class EvaluationSpec(StrictConfigModel):
