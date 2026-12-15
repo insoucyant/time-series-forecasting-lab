@@ -917,6 +917,24 @@ def test_ranking_metric_not_in_metrics(
             metrics=metrics,
             ranking_metric=ranking_metric,
         )
+# Membership Constraint
+
+# D7: Duplicate Model Identifiers
+def test_duplicate_model_identifiers(
+        valid_experiment_config,
+):
+    valid_experiment_config["models"][1]["id"] = (
+        valid_experiment_config["models"][0]["id"]
+    )
+
+    with pytest.raises(
+        ValidationError,
+        match="Model identifiers must be unique",
+    ):
+        ExperimentConfig.model_validate(
+            valid_experiment_config
+        )
+        
 
 # **Fault Isolation**: Identifying the specific component responsible for a failure
 # **Validation Delegation**: One component relying on another to enforce domain rules.
