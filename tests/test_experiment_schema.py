@@ -882,7 +882,21 @@ def test_blank_dataset_column_names(
         match="Dataset column names must not be blank",
     ):
         DatasetSpec(**parameters)
-    
+# **Synctactic Valididty** vs **Semantic Validity**
+
+# D5: Duplicate Evaluation Metrics
+def test_duplicate_evaluation_metrics():
+
+    with pytest.raises(
+        ValidationError,
+        match="Evaluation metrics must be unique"
+    ):
+        EvaluationSpec(
+            metrics=["mae", "rmse", "mae"],
+            ranking_metric="mae",
+        )
+
+
 # **Fault Isolation**: Identifying the specific component responsible for a failure
 # **Validation Delegation**: One component relying on another to enforce domain rules.
 # **Layer-wise Debugging**: Independently verifyng components before investigating their interactions.
